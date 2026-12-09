@@ -31,9 +31,40 @@ import {
 } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/components/ui/use-toast";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 type ReportStatus = "Published" | "Draft";
 type ReportPriority = "High" | "Medium" | "Low";
+
+const REPORT_TYPE_OPTIONS = [
+  "Annual Report",
+  "Financial Report",
+  "Impact Assessment",
+  "Program Report",
+  "Research Report",
+  "Evaluation Report",
+];
+
+const REPORT_CATEGORY_OPTIONS = [
+  "Financial",
+  "Impact Assessment",
+  "Program",
+  "Research",
+  "Governance",
+  "Annual Overview",
+];
+
+const REPORT_LANGUAGE_OPTIONS = ["English", "Kinyarwanda", "French"];
+
+const CURRENT_YEAR = new Date().getFullYear();
+const REPORT_YEAR_OPTIONS: string[] = [];
+for (let y = CURRENT_YEAR + 1; y >= 1995; y--) REPORT_YEAR_OPTIONS.push(String(y));
 
 interface ReportItem {
   id: string;
@@ -91,6 +122,10 @@ export default function ReportsManagement() {
   });
   const [documentFile, setDocumentFile] = useState<File | null>(null);
   const [isUploadingDocument, setIsUploadingDocument] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [showCustomType, setShowCustomType] = useState(false);
+  const [showCustomCategory, setShowCustomCategory] = useState(false);
+  const [showCustomLanguage, setShowCustomLanguage] = useState(false);
 
   const loadReports = useCallback(async () => {
     try {
@@ -232,6 +267,9 @@ export default function ReportsManagement() {
       publishDate: null,
     });
     setDocumentFile(null);
+    setShowCustomType(false);
+    setShowCustomCategory(false);
+    setShowCustomLanguage(false);
     setIsDialogOpen(true);
   };
 
@@ -254,6 +292,13 @@ export default function ReportsManagement() {
       publishDate: report.publishDate,
     });
     setDocumentFile(null);
+    setShowCustomType(!!report.type && !REPORT_TYPE_OPTIONS.includes(report.type));
+    setShowCustomCategory(
+      !!report.category && !REPORT_CATEGORY_OPTIONS.includes(report.category),
+    );
+    setShowCustomLanguage(
+      !!report.language && !REPORT_LANGUAGE_OPTIONS.includes(report.language),
+    );
     setIsDialogOpen(true);
   };
 
@@ -262,6 +307,51 @@ export default function ReportsManagement() {
     value: string | boolean,
   ) => {
     setForm((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const UPLOAD_TIMEOUT_MS = 10 * 60 * 1000; // 10 minutes
+
+  const uploadDocumentWithProgress = (
+    formData: FormData,
+  ): Promise<{ status: number; data: any }> => {
+    return new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open("POST", "/api/admin/upload-document");
+      xhr.withCredentials = true;
+      xhr.timeout = UPLOAD_TIMEOUT_MS;
+
+      xhr.upload.onprogress = (event) => {
+        if (event.lengthComputable) {
+          setUploadProgress(Math.round((event.loaded / event.total) * 100));
+        }
+      };
+
+      xhr.onload = () => {
+        let data: any = null;
+        try {
+          data = JSON.parse(xhr.responseText);
+        } catch {
+          // non-JSON response, leave data as null
+        }
+        resolve({ status: xhr.status, data });
+      };
+
+      xhr.onerror = () =>
+        reject(
+          new Error(
+            "Network error while uploading. Check your connection and try again.",
+          ),
+        );
+
+      xhr.ontimeout = () =>
+        reject(
+          new Error(
+            "Upload timed out after 10 minutes with no response from the server. Try a smaller file or check your connection.",
+          ),
+        );
+
+      xhr.send(formData);
+    });
   };
 
   const handleDocumentFileChange = async (
@@ -275,25 +365,20 @@ export default function ReportsManagement() {
 
     try {
       setIsUploadingDocument(true);
+      setUploadProgress(0);
       setDocumentFile(file);
 
       const formData = new FormData();
       formData.append("file", file);
       formData.append("fileName", file.name);
 
-      const response = await fetch("/api/admin/upload-document", {
-        method: "POST",
-        credentials: "include",
-        body: formData,
-      });
+      const { status, data } = await uploadDocumentWithProgress(formData);
 
-      if (!response.ok) {
-        const data = await response.json().catch(() => null);
+      if (status < 200 || status >= 300) {
         throw new Error(data?.error || "Failed to upload document");
       }
 
-      const data = await response.json();
-      const url = data.url as string | undefined;
+      const url = data?.url as string | undefined;
 
       if (!url) {
         throw new Error("Upload succeeded but no URL was returned");
@@ -323,6 +408,7 @@ export default function ReportsManagement() {
       setDocumentFile(null);
     } finally {
       setIsUploadingDocument(false);
+      setUploadProgress(0);
     }
   };
 
@@ -776,32 +862,94 @@ export default function ReportsManagement() {
                     </p>
                   )}
                   {isUploadingDocument && (
-                    <p className="text-xs text-blue-600">
-                      Uploading document...
-                    </p>
+                    <div className="space-y-1">
+                      <p className="text-xs text-blue-600">
+                        Uploading document... {uploadProgress}%
+                      </p>
+                      <div className="h-1.5 w-full rounded-full bg-gray-200 overflow-hidden">
+                        <div
+                          className="h-full bg-blue-600 transition-all duration-150"
+                          style={{ width: `${uploadProgress}%` }}
+                        />
+                      </div>
+                    </div>
                   )}
                 </div>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <label className="text-sm font-medium">Type</label>
-                  <Input
-                    value={form.type}
-                    onChange={(event) =>
-                      handleFormChange("type", event.target.value)
-                    }
-                    placeholder="Annual Report, Program Report, ..."
-                  />
+                  <Select
+                    value={showCustomType ? "Other" : form.type}
+                    onValueChange={(value) => {
+                      if (value === "Other") {
+                        setShowCustomType(true);
+                        handleFormChange("type", "");
+                      } else {
+                        setShowCustomType(false);
+                        handleFormChange("type", value);
+                      }
+                    }}
+                  >
+                    <SelectTrigger className="w-full">
+                      <SelectValue placeholder="Select type..." />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {REPORT_TYPE_OPTIONS.map((option) => (
+                        <SelectItem key={option} value={option}>
+                          {option}
+                        </SelectItem>
+                      ))}
+                      <SelectItem value="Other">Other</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  {showCustomType && (
+                    <Input
+                      className="mt-2"
+                      value={form.type}
+                      onChange={(event) =>
+                        handleFormChange("type", event.target.value)
+                      }
+                      placeholder="Enter custom type"
+                    />
+                  )}
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium">Category</label>
-                  <Input
-                    value={form.category}
-                    onChange={(event) =>
-                      handleFormChange("category", event.target.value)
-                    }
-                    placeholder="Financial, Impact Assessment, ..."
-                  />
+                  <Select
+                    value={showCustomCategory ? "Other" : form.category}
+                    onValueChange={(value) => {
+                      if (value === "Other") {
+                        setShowCustomCategory(true);
+                        handleFormChange("category", "");
+                      } else {
+                        setShowCustomCategory(false);
+                        handleFormChange("category", value);
+                      }
+                    }}
+                  >
+                    <SelectTrigger className="w-full">
+                      <SelectValue placeholder="Select category..." />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {REPORT_CATEGORY_OPTIONS.map((option) => (
+                        <SelectItem key={option} value={option}>
+                          {option}
+                        </SelectItem>
+                      ))}
+                      <SelectItem value="Other">Other</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  {showCustomCategory && (
+                    <Input
+                      className="mt-2"
+                      value={form.category}
+                      onChange={(event) =>
+                        handleFormChange("category", event.target.value)
+                      }
+                      placeholder="Enter custom category"
+                    />
+                  )}
                 </div>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -817,13 +965,40 @@ export default function ReportsManagement() {
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium">Language</label>
-                  <Input
-                    value={form.language}
-                    onChange={(event) =>
-                      handleFormChange("language", event.target.value)
-                    }
-                    placeholder="English, Kinyarwanda, ..."
-                  />
+                  <Select
+                    value={showCustomLanguage ? "Other" : form.language}
+                    onValueChange={(value) => {
+                      if (value === "Other") {
+                        setShowCustomLanguage(true);
+                        handleFormChange("language", "");
+                      } else {
+                        setShowCustomLanguage(false);
+                        handleFormChange("language", value);
+                      }
+                    }}
+                  >
+                    <SelectTrigger className="w-full">
+                      <SelectValue placeholder="Select language..." />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {REPORT_LANGUAGE_OPTIONS.map((option) => (
+                        <SelectItem key={option} value={option}>
+                          {option}
+                        </SelectItem>
+                      ))}
+                      <SelectItem value="Other">Other</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  {showCustomLanguage && (
+                    <Input
+                      className="mt-2"
+                      value={form.language}
+                      onChange={(event) =>
+                        handleFormChange("language", event.target.value)
+                      }
+                      placeholder="Enter custom language"
+                    />
+                  )}
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium">
@@ -850,13 +1025,21 @@ export default function ReportsManagement() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="space-y-2">
                   <label className="text-sm font-medium">Year</label>
-                  <Input
+                  <Select
                     value={form.year}
-                    onChange={(event) =>
-                      handleFormChange("year", event.target.value)
-                    }
-                    placeholder="2024"
-                  />
+                    onValueChange={(value) => handleFormChange("year", value)}
+                  >
+                    <SelectTrigger className="w-full">
+                      <SelectValue placeholder="Select year..." />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {REPORT_YEAR_OPTIONS.map((year) => (
+                        <SelectItem key={year} value={year}>
+                          {year}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium">

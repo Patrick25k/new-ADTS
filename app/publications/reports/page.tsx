@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import React from "react";
 import {
   FileText,
   Download,
@@ -24,6 +23,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
+const REPORTS_PER_PAGE = 6;
+
 interface PublicReport {
   id: string;
   title: string;
@@ -40,30 +41,13 @@ export default function Reports() {
   const [reports, setReports] = useState<PublicReport[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [previewReport, setPreviewReport] = useState<PublicReport | null>(null);
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(true);
-  const scrollContainerRef = React.useRef<HTMLDivElement>(null);
+  const [currentPage, setCurrentPage] = useState(1);
 
-  const checkScroll = () => {
-    if (scrollContainerRef.current) {
-      const { scrollLeft, scrollWidth, clientWidth } =
-        scrollContainerRef.current;
-      setCanScrollLeft(scrollLeft > 0);
-      setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 10);
-    }
-  };
-
-  const scroll = (direction: "left" | "right") => {
-    if (scrollContainerRef.current) {
-      const scrollAmount = 400;
-      const newScrollLeft =
-        direction === "left"
-          ? scrollContainerRef.current.scrollLeft - scrollAmount
-          : scrollContainerRef.current.scrollLeft + scrollAmount;
-      scrollContainerRef.current.scrollLeft = newScrollLeft;
-      setTimeout(checkScroll, 0);
-    }
-  };
+  const totalPages = Math.max(1, Math.ceil(reports.length / REPORTS_PER_PAGE));
+  const paginatedReports = reports.slice(
+    (currentPage - 1) * REPORTS_PER_PAGE,
+    currentPage * REPORTS_PER_PAGE,
+  );
 
   const closePreview = () => setPreviewReport(null);
 
@@ -146,7 +130,7 @@ export default function Reports() {
   }, [toast]);
 
   useEffect(() => {
-    checkScroll();
+    setCurrentPage(1);
   }, [reports]);
 
   return (
@@ -182,33 +166,7 @@ export default function Reports() {
       <section className="section bg-sand">
         <div className="site-container">
           <div className="mx-auto max-w-5xl">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <SectionHeading title="Available Reports" align="left" className="mb-0 md:mb-0" />
-              {reports.length > 2 && (
-                <div className="flex items-center gap-2">
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    className="h-11 w-11 rounded-full bg-white"
-                    onClick={() => scroll("left")}
-                    disabled={!canScrollLeft}
-                    aria-label="Scroll reports left"
-                  >
-                    <ChevronLeft className="h-5 w-5" />
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    className="h-11 w-11 rounded-full bg-white"
-                    onClick={() => scroll("right")}
-                    disabled={!canScrollRight}
-                    aria-label="Scroll reports right"
-                  >
-                    <ChevronRight className="h-5 w-5" />
-                  </Button>
-                </div>
-              )}
-            </div>
+            <SectionHeading title="Available Reports" align="left" className="mb-0 md:mb-0" />
             <div className="mt-10">
               {isLoading && reports.length === 0 && (
                 <div className="space-y-4" aria-busy="true">
@@ -224,15 +182,12 @@ export default function Reports() {
                 </div>
               )}
               {reports.length > 0 && (
-                <div
-                  ref={scrollContainerRef}
-                  onScroll={checkScroll}
-                  className="-mx-1 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-1 pb-4"
-                >
-                  {reports.map((report) => (
+                <>
+                <div className="grid gap-6 md:grid-cols-2">
+                  {paginatedReports.map((report) => (
                     <article
                       key={report.id}
-                      className="surface w-[85vw] min-w-[85vw] snap-start p-7 sm:w-[30rem] sm:min-w-[30rem] md:p-8"
+                      className="surface p-7 md:p-8"
                     >
                       <div className="flex items-start gap-5">
                         <div className="flex h-14 w-12 flex-shrink-0 items-center justify-center rounded-md bg-ink text-gold shadow-sm">
@@ -296,6 +251,53 @@ export default function Reports() {
                     </article>
                   ))}
                 </div>
+
+                {totalPages > 1 && (
+                  <nav
+                    className="mt-10 flex items-center justify-center gap-2"
+                    aria-label="Reports pagination"
+                  >
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className="h-11 w-11 rounded-full bg-white"
+                      onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                      disabled={currentPage === 1}
+                      aria-label="Previous page"
+                    >
+                      <ChevronLeft className="h-5 w-5" />
+                    </Button>
+
+                    {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+                      (page) => (
+                        <Button
+                          key={page}
+                          variant={page === currentPage ? "default" : "outline"}
+                          size="icon"
+                          className={`h-11 w-11 rounded-full ${page === currentPage ? "" : "bg-white"}`}
+                          onClick={() => setCurrentPage(page)}
+                          aria-current={page === currentPage ? "page" : undefined}
+                        >
+                          {page}
+                        </Button>
+                      ),
+                    )}
+
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className="h-11 w-11 rounded-full bg-white"
+                      onClick={() =>
+                        setCurrentPage((p) => Math.min(totalPages, p + 1))
+                      }
+                      disabled={currentPage === totalPages}
+                      aria-label="Next page"
+                    >
+                      <ChevronRight className="h-5 w-5" />
+                    </Button>
+                  </nav>
+                )}
+                </>
               )}
             </div>
           </div>
