@@ -321,6 +321,42 @@
   animation: rise-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+/* Homepage hero headline: continuous right-to-left marquee.
+   The track holds two identical groups; moving it by exactly one group
+   (-50%) makes the loop seamless. */
+@keyframes marquee-rtl {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-rtl var(--marquee-duration, 32s) linear infinite;
+  will-change: transform;
+}
+.marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  white-space: nowrap;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.hero-text-shadow { text-shadow: 0 1px 2px rgb(0 0 0 / 0.45), 0 4px 18px rgb(0 0 0 / 0.45); }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee { -webkit-mask-image: none; mask-image: none; }
+  .marquee-track { width: auto; animation: none !important; transform: none; justify-content: center; }
+  .marquee-group { width: 100%; min-width: 0; flex-shrink: 1; white-space: normal; flex-wrap: wrap; justify-content: center; text-align: center; }
+  .marquee-group[aria-hidden="true"],
+  .marquee-group > [aria-hidden="true"] { display: none; }
+  .marquee-group > span { padding-inline: 1.25rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *,
