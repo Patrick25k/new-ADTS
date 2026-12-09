@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   Facebook,
   Instagram,
@@ -8,88 +9,107 @@ import {
   MapPin,
 } from "lucide-react";
 
+const quickLinks = [
+  { name: "About Us", href: "/about" },
+  { name: "Programs", href: "/programs" },
+  { name: "Get Involved", href: "/get-involved" },
+  { name: "Gallery", href: "/gallery" },
+];
+
+const socials = [
+  {
+    name: "Facebook",
+    href: "https://web.facebook.com/profile.php?id=61574066652041",
+    icon: Facebook,
+  },
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/adts_rwanda250/",
+    icon: Instagram,
+  },
+  { name: "X (Twitter)", href: "https://x.com/AdtsrwandaAdts", icon: Twitter },
+];
+
 export function Footer() {
   return (
-    <footer className="bg-foreground text-background">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+    <footer className="relative bg-ink text-white">
+      {/* Brand accent */}
+      <div className="h-1 w-full bg-gradient-to-r from-gold via-[#f7c04a] to-primary" />
+
+      <div className="site-container py-16 md:py-20">
+        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
           {/* About */}
-          <div>
-            <div className="flex flex-col mb-4">
-              <span className="text-2xl font-bold">ADTS</span>
-              <span className="text-sm font-bold text-blue-500">RWANDA</span>
-            </div>
-            <p className="text-sm text-background/80 leading-relaxed">
+          <div className="lg:col-span-4">
+            <Link href="/" className="mb-6 inline-flex items-center gap-3">
+              <div className="relative h-12 w-12 overflow-hidden rounded-full ring-2 ring-white/10">
+                <Image
+                  src="/images/ADTS LOGO.jpg"
+                  alt="ADTS Rwanda Logo"
+                  fill
+                  sizes="48px"
+                  className="object-cover"
+                />
+              </div>
+              <div className="flex flex-col leading-none">
+                <span className="font-display text-2xl font-bold">ADTS</span>
+                <span className="mt-1 text-[11px] font-bold tracking-[0.32em] text-[#7fb3ea]">
+                  RWANDA
+                </span>
+              </div>
+            </Link>
+            <p className="max-w-sm text-[15px] leading-relaxed text-white/70">
               Transforming lives and empowering communities through social
               transformation, sustainable and equitable development.
             </p>
           </div>
 
           {/* Quick Links */}
-          <div>
-            <h3 className="font-semibold mb-4">Quick Links</h3>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link
-                  href="/about"
-                  className="text-background/80 hover:text-[#FCB20B] transition-colors"
-                >
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/programs"
-                  className="text-background/80 hover:text-[#FCB20B] transition-colors"
-                >
-                  Programs
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/get-involved"
-                  className="text-background/80 hover:text-[#FCB20B] transition-colors"
-                >
-                  Get Involved
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/gallery"
-                  className="text-background/80 hover:text-[#FCB20B] transition-colors"
-                >
-                  Gallery
-                </Link>
-              </li>
+          <div className="lg:col-span-2">
+            <h3 className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+              Quick Links
+            </h3>
+            <ul className="space-y-3 text-[15px]">
+              {quickLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-white/75 transition-colors hover:text-white"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Contact Info */}
-          <div>
-            <h3 className="font-semibold mb-4">Contact Us</h3>
-            <ul className="space-y-3 text-sm">
-              <li className="flex items-start gap-2">
-                <MapPin className="h-4 w-4 mt-0.5 flex-shrink-0" />
-                <span className="text-background/80">
+          <div className="lg:col-span-3">
+            <h3 className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+              Contact Us
+            </h3>
+            <ul className="space-y-4 text-[15px]">
+              <li className="flex items-start gap-3">
+                <MapPin className="mt-0.5 h-4 w-4 flex-shrink-0 text-white/50" aria-hidden />
+                <span className="text-white/75">
                   Muhima, KN 55 St
                   <br />
                   Kigali, Rwanda
                 </span>
               </li>
-              <li className="flex items-center gap-2">
-                <Phone className="h-4 w-4 flex-shrink-0" />
+              <li className="flex items-center gap-3">
+                <Phone className="h-4 w-4 flex-shrink-0 text-white/50" aria-hidden />
                 <a
                   href="tel:+250788308255"
-                  className="text-background/80 hover:text-[#FCB20B] transition-colors"
+                  className="text-white/75 transition-colors hover:text-white"
                 >
                   +250 788 308 255
                 </a>
               </li>
-              <li className="flex items-center gap-2">
-                <Mail className="h-4 w-4 flex-shrink-0" />
+              <li className="flex items-center gap-3">
+                <Mail className="h-4 w-4 flex-shrink-0 text-white/50" aria-hidden />
                 <a
                   href="mailto:rwandaadts@gmail.com"
-                  className="text-background/80 hover:text-[#FCB20B] transition-colors"
+                  className="break-all text-white/75 transition-colors hover:text-white"
                 >
                   rwandaadts@gmail.com
                 </a>
@@ -98,38 +118,28 @@ export function Footer() {
           </div>
 
           {/* Social Media */}
-          <div>
-            <h3 className="font-semibold mb-4">Follow Us</h3>
-            <div className="flex gap-4">
-              <a
-                href="https://web.facebook.com/profile.php?id=61574066652041"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-background/80 hover:text-[#FCB20B] transition-colors"
-              >
-                <Facebook className="h-5 w-5" />
-              </a>
-              <a
-                href="https://www.instagram.com/adts_rwanda250/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-background/80 hover:text-[#FCB20B] transition-colors"
-              >
-                <Instagram className="h-5 w-5" />
-              </a>
-              <a
-                href="https://x.com/AdtsrwandaAdts"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-background/80 hover:text-[#FCB20B] transition-colors"
-              >
-                <Twitter className="h-5 w-5" />
-              </a>
+          <div className="lg:col-span-3">
+            <h3 className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+              Follow Us
+            </h3>
+            <div className="flex gap-3">
+              {socials.map(({ name, href, icon: Icon }) => (
+                <a
+                  key={name}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={name}
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/80 transition-colors hover:border-gold hover:bg-gold hover:text-ink"
+                >
+                  <Icon className="h-[18px] w-[18px]" />
+                </a>
+              ))}
             </div>
           </div>
         </div>
 
-        <div className="border-t border-background/20 mt-8 pt-8 text-center text-sm text-background/60">
+        <div className="mt-14 border-t border-white/10 pt-8 text-center text-sm text-white/50">
           <p>
             &copy; {new Date().getFullYear()} ADTS Rwanda. All rights reserved.
           </p>

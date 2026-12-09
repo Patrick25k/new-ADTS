@@ -136,7 +136,7 @@ function SetPasswordForm() {
         </p>
         <div className="space-y-4">
           {[
-            { stat: "27+", label: "Years of Service", sub: "Serving communities since 1998" },
+            { stat: "28", label: "Years of Service", sub: "Serving communities since 1998" },
             { stat: "140k+", label: "People Reached", sub: "Across Rwanda and the Great Lakes region" },
             { stat: "86k+", label: "Women Empowered", sub: "Through our programs and initiatives" },
           ].map(({ stat, label, sub }) => (

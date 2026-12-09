@@ -1,5 +1,6 @@
-import { Users, Target, Heart, Globe } from "lucide-react"
-import Image from "next/image"
+import { Users, Target, Heart, Globe, Eye } from "lucide-react"
+import { PageHero } from "@/components/site/page-hero"
+import { SectionHeading } from "@/components/site/section-heading"
 
 export default function WhoWeAre() {
   const programs = [
@@ -30,36 +31,36 @@ export default function WhoWeAre() {
   ]
 
   return (
-    <main className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative h-[400px] flex items-center justify-center">
-        <Image
-          src="/images/image_31.jpeg"
-          alt="ADTS Rwanda community gathering"
-          fill
-          className="object-cover brightness-50"
-        />
-        <div className="relative z-10 container mx-auto px-4 text-center text-white">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6 text-[#FCB20B]">Who We Are & What We Do</h1>
-          <p className="text-xl max-w-3xl mx-auto text-pretty">
-            A Rwandan NGO working for social transformation, sustainable and equitable development since 1998
-          </p>
-        </div>
-      </section>
+    <div className="min-h-screen">
+      <PageHero
+        title="Who We Are & What We Do"
+        subtitle="A Rwandan NGO working for social transformation, sustainable and equitable development since 1998"
+        image="/images/image_31.jpeg"
+        imageAlt="ADTS Rwanda community gathering"
+      />
 
       {/* Mission & Vision */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
-            <div className="p-8 rounded-lg border bg-card">
-              <h2 className="text-3xl font-bold mb-4 text-primary">Our Vision</h2>
-              <p className="text-lg text-foreground/80 text-pretty">
-                ADTS envisages cohesive, just and prosperous world.
-              </p>
+      <section className="section bg-white">
+        <div className="site-container">
+          <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2 lg:gap-8">
+            <div className="relative overflow-hidden rounded-2xl bg-ink p-9 text-white md:p-12">
+              <div aria-hidden className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-gold/15 blur-2xl" />
+              <div className="relative">
+                <div className="mb-8 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-gold/15 text-gold">
+                  <Eye className="h-6 w-6" />
+                </div>
+                <h2 className="t-h2 mb-4">Our Vision</h2>
+                <p className="t-lead text-white/90 text-pretty">
+                  ADTS envisages cohesive, just and prosperous world.
+                </p>
+              </div>
             </div>
-            <div className="p-8 rounded-lg border bg-card">
-              <h2 className="text-3xl font-bold mb-4 text-secondary">Our Mission</h2>
-              <p className="text-lg text-foreground/80 text-pretty">
+            <div className="rounded-2xl border border-border bg-sand p-9 md:p-12">
+              <div className="icon-badge mb-8 h-12 w-12 bg-white">
+                <Target className="h-6 w-6" />
+              </div>
+              <h2 className="t-h2 mb-4 text-ink">Our Mission</h2>
+              <p className="text-base leading-relaxed text-foreground/80 text-pretty md:text-[1.0625rem]">
                 ADTS works for social transformation and sustainable development to contribute to
                 the society where all members are active, cohesive andautonomous and actively
                 participate in achieving a just and prosperous world.
@@ -70,18 +71,20 @@ export default function WhoWeAre() {
       </section>
 
       {/* What We Do */}
-      <section className="py-20 bg-accent/30">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold mb-12 text-center">What We Do</h2>
-          <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+      <section className="section bg-sand">
+        <div className="site-container">
+          <SectionHeading title="What We Do" />
+          <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2">
             {programs.map((program, index) => {
               const Icon = program.icon
               return (
-                <div key={index} className="bg-background p-8 rounded-lg border hover:shadow-lg transition-shadow">
-                  <Icon className="h-12 w-12 text-primary mb-4" />
-                  <h3 className="text-2xl font-semibold mb-3">{program.title}</h3>
-                  <p className="text-foreground/70 mb-4">{program.description}</p>
-                  <div className="text-sm font-semibold text-primary">{program.stats}</div>
+                <div key={index} className="surface surface-hover flex flex-col p-8 md:p-9">
+                  <div className="icon-badge mb-6">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="t-h3 mb-3 text-ink">{program.title}</h3>
+                  <p className="mb-6 flex-1 leading-relaxed text-foreground/70">{program.description}</p>
+                  <div className="border-t border-border pt-5 text-sm font-semibold text-primary">{program.stats}</div>
                 </div>
               )
             })}
@@ -90,21 +93,21 @@ export default function WhoWeAre() {
       </section>
 
       {/* Additional Programs */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold mb-12 text-center">Additional Programs</h2>
-            <div className="space-y-6">
-              <div className="p-6 rounded-lg border bg-card">
-                <h3 className="text-xl font-semibold mb-2">Teen Mothers' Education & Support</h3>
-                <p className="text-foreground/70">
+      <section className="section bg-white">
+        <div className="site-container">
+          <div className="mx-auto max-w-4xl">
+            <SectionHeading title="Additional Programs" />
+            <div className="grid gap-6 md:grid-cols-2">
+              <div className="surface border-l-[3px] border-l-gold p-7">
+                <h3 className="t-h4 mb-3 text-ink">Teen Mothers' Education & Support</h3>
+                <p className="leading-relaxed text-foreground/70">
                   Vocational training, sexual reproductive health education, and self-help groups for adolescent
                   mothers. 300 teen mothers regrouped into 10 self-helping groups.
                 </p>
               </div>
-              <div className="p-6 rounded-lg border bg-card">
-                <h3 className="text-xl font-semibold mb-2">Research & Documentation</h3>
-                <p className="text-foreground/70">
+              <div className="surface border-l-[3px] border-l-gold p-7">
+                <h3 className="t-h4 mb-3 text-ink">Research & Documentation</h3>
+                <p className="leading-relaxed text-foreground/70">
                   Monitoring, evaluation, and documentation of program impact used for continuous learning and policy
                   influence.
                 </p>
@@ -115,11 +118,11 @@ export default function WhoWeAre() {
       </section>
 
       {/* Methodologies */}
-      <section className="py-20 bg-accent/30">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold mb-8 text-center">Our Approaches & Methodologies</h2>
-            <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+      <section className="section bg-ink text-white">
+        <div className="site-container">
+          <div className="mx-auto max-w-5xl">
+            <SectionHeading title="Our Approaches & Methodologies" tone="dark" />
+            <ul className="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
               {[
                 "Training for Transformation (TFT)",
                 "Appreciative Inquiry (AI)",
@@ -128,14 +131,18 @@ export default function WhoWeAre() {
                 "Community Score Cards (CSC)",
                 "Human Rights-Based Approach (HRBAP)",
               ].map((method) => (
-                <div key={method} className="bg-background p-4 rounded-lg border text-center">
-                  <p className="font-medium text-sm">{method}</p>
-                </div>
+                <li
+                  key={method}
+                  className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4"
+                >
+                  <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-gold" />
+                  <p className="text-[15px] font-medium text-white/90">{method}</p>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

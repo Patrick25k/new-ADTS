@@ -2,7 +2,9 @@
 
 import { useState, useEffect } from "react";
 import { Users, Shield, Target } from "lucide-react";
-import Image from "next/image";
+import { PageHero } from "@/components/site/page-hero";
+import { SectionHeading } from "@/components/site/section-heading";
+import { CtaBand } from "@/components/site/cta-band";
 
 interface PublicTeamMember {
   id: string;
@@ -52,51 +54,41 @@ export default function LeadershipTeam() {
   const displayMembers = leadershipMembers.length > 0 ? leadershipMembers : featuredMembers;
 
   return (
-    <main className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative h-[600px] flex items-center justify-center">
-        <Image
-          src="/images/image_39.jpeg"
-          alt="ADTS Rwanda leadership"
-          fill
-          className="object-cover brightness-50"
-        />
-        <div className="relative z-10 container mx-auto px-4 text-center text-white">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6 text-[#FCB20B]">
-            Our Leadership Team
-          </h1>
-          <p className="text-xl max-w-3xl mx-auto text-pretty">
-            Dedicated leaders guiding ADTS Rwanda's mission of transformation
-          </p>
-        </div>
-      </section>
+    <div className="min-h-screen">
+      <PageHero
+        title="Our Leadership Team"
+        subtitle="Dedicated leaders guiding ADTS Rwanda's mission of transformation"
+        image="/images/image_39.jpeg"
+        imageAlt="ADTS Rwanda leadership"
+        size="lg"
+      />
 
       {/* Governance Structure */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold mb-8 text-center">
-              Governance Structure
-            </h2>
-            <p className="text-lg text-foreground/80 mb-12 text-center text-pretty">
-              ADTS Rwanda is governed by a robust structure that ensures
-              accountability, transparency, and effective program delivery.
-            </p>
+      <section className="section bg-white">
+        <div className="site-container">
+          <div className="mx-auto max-w-5xl">
+            <SectionHeading
+              title="Governance Structure"
+              intro="ADTS Rwanda is governed by a robust structure that ensures accountability, transparency, and effective program delivery."
+            />
 
-            <div className="space-y-8">
-              <div className="p-8 rounded-lg border bg-card">
-                <div className="flex items-start gap-4 mb-4">
-                  <Users className="h-8 w-8 text-primary flex-shrink-0" />
+            <div className="space-y-6">
+              <div className="relative overflow-hidden rounded-2xl bg-ink p-8 text-white md:p-10">
+                <div aria-hidden className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-gold/15 blur-2xl" />
+                <div className="relative flex flex-col gap-6 sm:flex-row sm:items-start">
+                  <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-gold/15 text-gold">
+                    <Users className="h-6 w-6" />
+                  </div>
                   <div>
-                    <h3 className="text-2xl font-semibold mb-2">
+                    <h3 className="t-h3 mb-3">
                       General Assembly
                     </h3>
-                    <p className="text-foreground/70 mb-4">
+                    <p className="mb-4 text-base leading-relaxed text-white/85 md:text-[1.0625rem]">
                       The supreme authority of ADTS Rwanda, composed of 32
                       members who provide strategic direction and oversight.
                     </p>
-                    <div className="text-sm text-foreground/60">
-                      <strong>Role:</strong> Sets organizational policy,
+                    <div className="text-sm leading-relaxed text-white/65">
+                      <strong className="text-gold">Role:</strong> Sets organizational policy,
                       approves strategic plans, elects leadership, and ensures
                       accountability to stakeholders and beneficiaries.
                     </div>
@@ -104,24 +96,28 @@ export default function LeadershipTeam() {
                 </div>
               </div>
 
-              <div className="grid md:grid-cols-2 gap-6">
-                <div className="p-6 rounded-lg border bg-card">
-                  <Shield className="h-8 w-8 text-primary mb-4" />
-                  <h3 className="text-xl font-semibold mb-2">
+              <div className="grid gap-6 md:grid-cols-2">
+                <div className="surface p-7 md:p-8">
+                  <div className="icon-badge mb-5">
+                    <Shield className="h-5 w-5" />
+                  </div>
+                  <h3 className="t-h4 mb-3 text-ink">
                     Internal Audit Committee
                   </h3>
-                  <p className="text-foreground/70">
+                  <p className="leading-relaxed text-foreground/70">
                     Ensures financial integrity, compliance with regulations,
                     and proper use of resources. Conducts regular audits and
                     reports to the General Assembly.
                   </p>
                 </div>
-                <div className="p-6 rounded-lg border bg-card">
-                  <Target className="h-8 w-8 text-primary mb-4" />
-                  <h3 className="text-xl font-semibold mb-2">
+                <div className="surface p-7 md:p-8">
+                  <div className="icon-badge mb-5">
+                    <Target className="h-5 w-5" />
+                  </div>
+                  <h3 className="t-h4 mb-3 text-ink">
                     Conflict Resolution Committee
                   </h3>
-                  <p className="text-foreground/70">
+                  <p className="leading-relaxed text-foreground/70">
                     Addresses internal disputes, mediates conflicts, and ensures
                     a harmonious working environment aligned with our values of
                     mutual respect and solidarity.
@@ -129,19 +125,19 @@ export default function LeadershipTeam() {
                 </div>
               </div>
 
-              <div className="p-8 rounded-lg border bg-card">
-                <h3 className="text-2xl font-semibold mb-4">
+              <div className="surface border-l-[3px] border-l-gold p-7 md:p-9">
+                <h3 className="t-h3 mb-4 text-ink">
                   National Coordination
                 </h3>
-                <p className="text-foreground/70 mb-4">
+                <p className="mb-4 leading-relaxed text-foreground/70">
                   The National Coordination team facilitates day-to-day
                   management and coordinates all programs across Rwanda. This
                   team translates strategic vision into operational reality,
                   manages partnerships, oversees program implementation, and
                   ensures quality and impact.
                 </p>
-                <div className="text-sm text-foreground/60">
-                  <strong>Responsibilities:</strong> Program management,
+                <div className="text-sm leading-relaxed text-foreground/60">
+                  <strong className="text-ink">Responsibilities:</strong> Program management,
                   partnership coordination, financial oversight, monitoring and
                   evaluation, staff supervision, and stakeholder engagement.
                 </div>
@@ -152,44 +148,44 @@ export default function LeadershipTeam() {
       </section>
 
       {/* Leadership Profiles (real data) */}
-      <section className="py-20 bg-accent/30">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold mb-8 text-center">
-              Leadership Profiles
-            </h2>
-            <p className="text-lg text-foreground/80 mb-12 text-center text-pretty">
-              These leaders oversee programs, governance, and day-to-day management of
-              ADTS Rwanda, ensuring our work remains rooted in communities and driven by
-              our core values.
-            </p>
+      <section className="section bg-sand">
+        <div className="site-container">
+          <div className="mx-auto max-w-6xl">
+            <SectionHeading
+              title="Leadership Profiles"
+              intro="These leaders oversee programs, governance, and day-to-day management of ADTS Rwanda, ensuring our work remains rooted in communities and driven by our core values."
+            />
 
             {isLoading ? (
-              <p className="text-center text-sm text-foreground/60">
-                Loading leadership team...
-              </p>
+              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3" aria-busy="true">
+                {[0, 1, 2].map((i) => (
+                  <div key={i} className="h-44 animate-pulse rounded-2xl bg-white" />
+                ))}
+                <p className="sr-only">Loading leadership team...</p>
+              </div>
             ) : displayMembers.length === 0 ? (
               <p className="text-center text-sm text-foreground/60">
                 Leadership profiles will appear here once team members are added in the
                 admin dashboard.
               </p>
             ) : (
-              <div className="grid md:grid-cols-2 gap-6">
+              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {displayMembers.map((member) => (
-                  <div
+                  <article
                     key={member.id}
-                    className="p-6 rounded-lg border bg-background flex flex-col gap-4"
+                    className="surface surface-hover flex flex-col overflow-hidden"
                   >
-                    <div className="flex items-start gap-4">
-                      <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center overflow-hidden flex-shrink-0">
-                        {member.imageUrl ? (
-                          <img
-                            src={member.imageUrl}
-                            alt={member.name}
-                            className="w-full h-full object-cover"
-                          />
-                        ) : (
-                          <span className="text-lg font-semibold text-primary">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-brand-blue-soft">
+                      {member.imageUrl ? (
+                        <img
+                          src={member.imageUrl}
+                          alt={member.name}
+                          loading="lazy"
+                          className="h-full w-full object-cover object-top"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center">
+                          <span className="t-num text-primary">
                             {member.name
                               .split(" ")
                               .filter(Boolean)
@@ -197,41 +193,35 @@ export default function LeadershipTeam() {
                               .slice(0, 2)
                               .join("") || "TM"}
                           </span>
-                        )}
-                      </div>
-                      <div>
-                        <h3 className="text-xl font-semibold mb-1">{member.name}</h3>
-                        <p className="text-primary font-medium mb-1">
-                          {member.position || "Leadership"}
-                        </p>
-                        {member.department && (
-                          <p className="text-xs text-foreground/70 mb-1">
-                            {member.department}
-                          </p>
-                        )}
-                        {member.location && (
-                          <p className="text-xs text-foreground/60">
-                            {member.location}
-                          </p>
-                        )}
-                      </div>
+                        </div>
+                      )}
                     </div>
-                    {member.bio && (
-                      <p className="text-foreground/70 text-sm">{member.bio}</p>
-                    )}
-                    {member.skills.length > 0 && (
-                      <div className="flex flex-wrap gap-1 mt-2">
-                        {member.skills.map((skill) => (
-                          <span
-                            key={skill}
-                            className="inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary"
-                          >
-                            {skill}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
+                    <div className="flex flex-1 flex-col p-6">
+                      <h3 className="t-h4 text-ink">{member.name}</h3>
+                      <p className="mt-1 font-medium text-primary">
+                        {member.position || "Leadership"}
+                      </p>
+                      {(member.department || member.location) && (
+                        <p className="mt-1 text-xs text-foreground/60">
+                          {member.department}
+                          {member.department && member.location && " · "}
+                          {member.location}
+                        </p>
+                      )}
+                      {member.bio && (
+                        <p className="mt-4 text-sm leading-relaxed text-foreground/70">{member.bio}</p>
+                      )}
+                      {member.skills.length > 0 && (
+                        <div className="mt-4 flex flex-wrap gap-1.5">
+                          {member.skills.map((skill) => (
+                            <span key={skill} className="pill">
+                              {skill}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </article>
                 ))}
               </div>
             )}
@@ -240,81 +230,60 @@ export default function LeadershipTeam() {
       </section>
 
       {/* Leadership Principles */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold mb-8 text-center">
-              Our Leadership Principles
-            </h2>
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="p-6 rounded-lg border bg-card">
-                <h3 className="text-lg font-semibold mb-2">
-                  Servant Leadership
-                </h3>
-                <p className="text-foreground/70">
-                  Our leaders serve the mission and the people, not their own
-                  interests. Leadership is about empowerment, not control.
-                </p>
-              </div>
-              <div className="p-6 rounded-lg border bg-card">
-                <h3 className="text-lg font-semibold mb-2">
-                  Participatory Decision-Making
-                </h3>
-                <p className="text-foreground/70">
-                  We value the voices and wisdom of all stakeholders, especially
-                  beneficiaries, in shaping our programs and strategies.
-                </p>
-              </div>
-              <div className="p-6 rounded-lg border bg-card">
-                <h3 className="text-lg font-semibold mb-2">
-                  Accountability & Transparency
-                </h3>
-                <p className="text-foreground/70">
-                  We hold ourselves accountable to our beneficiaries, partners,
-                  and donors through transparent reporting and evaluation.
-                </p>
-              </div>
-              <div className="p-6 rounded-lg border bg-card">
-                <h3 className="text-lg font-semibold mb-2">
-                  Continuous Learning
-                </h3>
-                <p className="text-foreground/70">
-                  Our leaders are committed to ongoing learning, reflection, and
-                  adaptation to improve our impact and effectiveness.
-                </p>
-              </div>
+      <section className="section bg-white">
+        <div className="site-container">
+          <div className="mx-auto max-w-5xl">
+            <SectionHeading title="Our Leadership Principles" />
+            <div className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-2">
+              {[
+                {
+                  t: "Servant Leadership",
+                  d: "Our leaders serve the mission and the people, not their own interests. Leadership is about empowerment, not control.",
+                },
+                {
+                  t: "Participatory Decision-Making",
+                  d: "We value the voices and wisdom of all stakeholders, especially beneficiaries, in shaping our programs and strategies.",
+                },
+                {
+                  t: "Accountability & Transparency",
+                  d: "We hold ourselves accountable to our beneficiaries, partners, and donors through transparent reporting and evaluation.",
+                },
+                {
+                  t: "Continuous Learning",
+                  d: "Our leaders are committed to ongoing learning, reflection, and adaptation to improve our impact and effectiveness.",
+                },
+              ].map((p, i) => (
+                <div key={p.t} className="flex gap-6 bg-white p-8">
+                  <span className="t-h4 text-gold-text">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h3 className="t-h4 mb-2 text-ink">{p.t}</h3>
+                    <p className="leading-relaxed text-foreground/70">{p.d}</p>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Contact */}
-      <section className="py-20 bg-secondary/80 text-primary-foreground">
-        <div className="container mx-auto px-4 text-center">
-          <div className="max-w-3xl mx-auto">
-            <h2 className="text-3xl font-bold mb-6">Connect With Our Team</h2>
-            <p className="text-lg mb-8 text-pretty">
-              For partnership inquiries, program information, or to learn more
-              about our governance and leadership, please contact us.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              
-              <a
-                href="tel:+250788308255"
-                className="inline-block px-6 py-3 bg-background text-foreground rounded-lg font-semibold hover:opacity-90 transition-opacity"
-              >
-                +250 788 308 255
-              </a>
-              <a
-                href="mailto:rwandaadts@gmail.com"
-                className="inline-block px-6 py-3 bg-background text-foreground rounded-lg font-semibold hover:opacity-90 transition-opacity"
-              >
-                rwandaadts@gmail.com
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
+      <CtaBand
+        title="Connect With Our Team"
+        actions={
+          <>
+            <a href="tel:+250788308255" className="btn btn-gold">
+              +250 788 308 255
+            </a>
+            <a href="mailto:rwandaadts@gmail.com" className="btn btn-outline-light">
+              rwandaadts@gmail.com
+            </a>
+          </>
+        }
+      >
+        For partnership inquiries, program information, or to learn more
+        about our governance and leadership, please contact us.
+      </CtaBand>
+    </div>
   );
 }

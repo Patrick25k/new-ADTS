@@ -3,55 +3,69 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * ADTS Rwanda design system
+ * -------------------------------------------------------------
+ * Palette derived from the ADTS logo: the rising sun (gold/amber),
+ * the blue "ADTS" wordmark, and the deep silhouette tones.
+ *   - Brand blue  : primary actions, links, key figures
+ *   - Sun gold    : accents, highlights, emphasis on dark grounds
+ *   - Ink navy    : dark sections, footer, headings
+ *   - Sand        : warm, quiet alternate section background
+ */
 :root {
-  /* Custom color palette for ADTS Rwanda - warm, hopeful, professional */
-  --background: oklch(0.99 0 0);
-  --foreground: oklch(0.2 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0 0);
+  --background: #ffffff;
+  --foreground: #142033;
+  --card: #ffffff;
+  --card-foreground: #142033;
+  --popover: #ffffff;
+  --popover-foreground: #142033;
 
-  /* Primary: Teal/turquoise for trust, growth, and hope */
-  --primary: #FCB20B;
-  --primary-1: oklch(0.55 0.15 200);
-  --primary-foreground: oklch(0.99 0 0);
+  /* Brand blue (from the ADTS wordmark, deepened for AA contrast) */
+  --primary: #0f4c8a;
+  --primary-foreground: #ffffff;
 
-  /* Secondary: Warm coral/orange for compassion and energy */
-  --secondary: oklch(0.65 0.18 45);
-  --secondary-1: oklch(0.65 0.18 45);
-  --secondary-foreground: oklch(0.99 0 0);
+  /* Sun gold (from the logo) */
+  --secondary: #f5a90a;
+  --secondary-foreground: #142033;
 
-  /* Muted: Soft neutrals */
-  --muted: oklch(0.96 0.005 240);
-  --muted-foreground: oklch(0.5 0.01 240);
+  --muted: #f3f5f8;
+  --muted-foreground: #556173;
 
-  /* Accent: Warm accent color */
-  --accent: oklch(0.96 0.01 45);
-  --accent-foreground: oklch(0.2 0 0);
+  --accent: #fbf6ec;
+  --accent-foreground: #142033;
 
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.9 0.005 240);
-  --input: oklch(0.9 0.005 240);
-  --ring: oklch(0.55 0.15 200);
+  --destructive: #c0392b;
+  --destructive-foreground: #ffffff;
+  --border: #e3e7ee;
+  --input: #d6dce5;
+  --ring: #0f4c8a;
 
-  --chart-1: oklch(0.55 0.15 200);
-  --chart-2: oklch(0.65 0.18 45);
-  --chart-3: oklch(0.7 0.12 150);
-  --chart-4: oklch(0.6 0.16 280);
-  --chart-5: oklch(0.75 0.14 80);
+  /* Extended brand tokens */
+  --ink: #0b1c30;
+  --ink-2: #10273f;
+  --gold: #f5a90a;
+  --gold-soft: #fde7b0;
+  --gold-text: #9a5b00; /* gold that passes AA on white */
+  --sand: #faf6ef;
+  --brand-blue-soft: #e8f0f9;
 
-  --radius: 0.5rem;
+  --chart-1: #0f4c8a;
+  --chart-2: #f5a90a;
+  --chart-3: #2f8f6b;
+  --chart-4: #6c5bb5;
+  --chart-5: #d9731a;
 
-  --sidebar: oklch(0.99 0 0);
-  --sidebar-foreground: oklch(0.2 0 0);
-  --sidebar-primary: oklch(0.55 0.15 200);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.96 0.01 45);
-  --sidebar-accent-foreground: oklch(0.2 0 0);
-  --sidebar-border: oklch(0.9 0.005 240);
-  --sidebar-ring: oklch(0.55 0.15 200);
+  --radius: 0.625rem;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #142033;
+  --sidebar-primary: #0f4c8a;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f3f5f8;
+  --sidebar-accent-foreground: #142033;
+  --sidebar-border: #e3e7ee;
+  --sidebar-ring: #0f4c8a;
 }
 
 .dark {
@@ -61,37 +75,39 @@
   --card-foreground: oklch(0.98 0 0);
   --popover: oklch(0.18 0.01 240);
   --popover-foreground: oklch(0.98 0 0);
-  --primary: oklch(0.6 0.15 200);
-  --primary-foreground: oklch(0.15 0.01 240);
-  --secondary: oklch(0.7 0.18 45);
-  --secondary-foreground: oklch(0.15 0.01 240);
+  --primary: #4b8fd6;
+  --primary-foreground: #0b1c30;
+  --secondary: #f5a90a;
+  --secondary-foreground: #0b1c30;
   --muted: oklch(0.25 0.01 240);
-  --muted-foreground: oklch(0.65 0.01 240);
+  --muted-foreground: oklch(0.7 0.01 240);
   --accent: oklch(0.25 0.01 240);
   --accent-foreground: oklch(0.98 0 0);
   --destructive: oklch(0.5 0.2 27);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.25 0.01 240);
-  --input: oklch(0.25 0.01 240);
-  --ring: oklch(0.6 0.15 200);
-  --chart-1: oklch(0.6 0.15 200);
-  --chart-2: oklch(0.7 0.18 45);
+  --border: oklch(0.28 0.01 240);
+  --input: oklch(0.28 0.01 240);
+  --ring: #4b8fd6;
+  --chart-1: #4b8fd6;
+  --chart-2: #f5a90a;
   --chart-3: oklch(0.75 0.12 150);
   --chart-4: oklch(0.65 0.16 280);
   --chart-5: oklch(0.8 0.14 80);
   --sidebar: oklch(0.18 0.01 240);
   --sidebar-foreground: oklch(0.98 0 0);
-  --sidebar-primary: oklch(0.6 0.15 200);
-  --sidebar-primary-foreground: oklch(0.98 0 0);
+  --sidebar-primary: #4b8fd6;
+  --sidebar-primary-foreground: #0b1c30;
   --sidebar-accent: oklch(0.25 0.01 240);
   --sidebar-accent-foreground: oklch(0.98 0 0);
   --sidebar-border: oklch(0.25 0.01 240);
-  --sidebar-ring: oklch(0.6 0.15 200);
+  --sidebar-ring: #4b8fd6;
 }
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-geist-mono);
+  --font-display: "Times New Roman", Times, var(--font-times-fallback), "Liberation Serif", "Noto Serif", serif;
+  --font-times: "Times New Roman", Times, var(--font-times-fallback), "Liberation Serif", "Noto Serif", serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -111,6 +127,13 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-text: var(--gold-text);
+  --color-sand: var(--sand);
+  --color-brand-blue-soft: var(--brand-blue-soft);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -134,7 +157,177 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--gold-soft);
+    color: var(--ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+  img,
+  video,
+  iframe {
+    max-width: 100%;
+  }
+}
+
+@layer components {
+  /* Layout */
+  .site-container {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
+  }
+  .section {
+    @apply py-16 md:py-24;
+  }
+  .section-sm {
+    @apply py-12 md:py-16;
+  }
+
+  /* Typography — Times New Roman, restrained scale
+   ---------------------------------------------------------------
+   Display / page titles : 28 → 32 → 36px
+   Section headings      : 22 → 26 → 28px
+   Subheadings           : 19 → 21 → 22px
+   Card titles           : 17 → 18px (bold)
+   Body                  : 16 → 17px
+   Captions / meta       : 12 → 14px                                 */
+  .font-times {
+    font-family: var(--font-times);
+  }
+  .t-display {
+    @apply font-display text-[1.75rem] leading-[1.15] font-normal tracking-[0.005em] text-balance sm:text-[2rem] lg:text-[2.25rem];
+  }
+  .t-h2 {
+    @apply font-display text-[1.375rem] leading-[1.25] font-normal tracking-[0.005em] text-balance md:text-[1.625rem] lg:text-[1.75rem];
+  }
+  .t-h3 {
+    @apply font-display text-[1.1875rem] leading-[1.3] font-normal md:text-[1.3125rem] lg:text-[1.375rem];
+  }
+  .t-h4 {
+    @apply font-display text-[1.0625rem] leading-[1.35] font-bold md:text-lg;
+  }
+  .t-lead {
+    @apply font-display text-lg leading-[1.6] font-normal md:text-xl;
+  }
+  .t-quote {
+    @apply font-display text-[1.0625rem] leading-[1.65] font-normal md:text-lg;
+  }
+  .t-stat {
+    @apply font-display text-[1.875rem] leading-none font-normal md:text-[2.25rem];
+  }
+  .t-num {
+    @apply font-display text-[1.375rem] leading-none font-normal md:text-2xl;
+  }
+  .lead {
+    @apply text-base leading-relaxed text-muted-foreground md:text-[1.0625rem];
+  }
+  .body-copy {
+    @apply text-base leading-[1.75] text-foreground/80 md:text-[1.0625rem];
+  }
+
+  /* Gold rule used under section headings */
+  .rule-gold {
+    @apply block h-[3px] w-12 rounded-full bg-gold;
+  }
+
+  /* Surfaces */
+  .surface {
+    @apply rounded-xl border border-border bg-card;
+  }
+  .surface-hover {
+    @apply transition-[box-shadow,transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-primary/20 hover:shadow-[0_18px_40px_-24px_rgba(11,28,48,0.35)];
+  }
+  .icon-badge {
+    @apply inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-brand-blue-soft text-primary;
+  }
+
+  /* Buttons (for plain anchors) */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-[0.9375rem] font-bold tracking-[0.02em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-[0.9375rem] font-bold tracking-[0.02em] transition-colors duration-200 bg-primary text-primary-foreground hover:bg-[#0c3f73];
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-[0.9375rem] font-bold tracking-[0.02em] transition-colors duration-200 bg-gold text-ink hover:bg-[#e39b00];
+  }
+  .btn-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-[0.9375rem] font-bold tracking-[0.02em] transition-colors duration-200 bg-white text-ink hover:bg-white/90;
+  }
+  .btn-outline-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-[0.9375rem] font-bold tracking-[0.02em] transition-colors duration-200 border border-white/60 text-white hover:border-white hover:bg-white/10;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-[0.9375rem] font-bold tracking-[0.02em] transition-colors duration-200 border border-primary/30 text-primary hover:border-primary hover:bg-brand-blue-soft;
+  }
+  .link-arrow {
+    @apply inline-flex items-center gap-2 text-[0.9375rem] font-bold text-primary transition-[gap] duration-200 hover:gap-3;
+  }
+
+  /* Pills */
+  .pill {
+    @apply inline-flex items-center rounded-full bg-brand-blue-soft px-3 py-1 text-xs font-semibold text-primary;
+  }
+
+  /* Rich text (blog posts) */
+  .rich-text {
+    @apply text-[1.0625rem] leading-[1.85] text-foreground/85;
+  }
+  .rich-text h1,
+  .rich-text h2,
+  .rich-text h3,
+  .rich-text h4,
+  .rich-text h5,
+  .rich-text h6 {
+    @apply font-display mt-10 mb-4 font-normal text-ink;
+  }
+  .rich-text h1 { @apply text-[1.75rem] md:text-[2rem]; }
+  .rich-text h2 { @apply text-[1.5rem] md:text-[1.75rem]; }
+  .rich-text h3 { @apply text-[1.25rem] md:text-[1.375rem]; }
+  .rich-text h4,
+  .rich-text h5,
+  .rich-text h6 { @apply text-lg font-bold; }
+  .rich-text p { @apply mb-6; }
+  .rich-text ul,
+  .rich-text ol { @apply mb-6 pl-8; }
+  .rich-text ul { list-style: disc; }
+  .rich-text ol { list-style: decimal; }
+  .rich-text li { @apply mb-2; }
+  .rich-text blockquote {
+    @apply font-display my-8 border-l-4 border-gold bg-sand px-6 py-4 text-lg italic text-ink/80;
+  }
+  .rich-text img { @apply my-8 h-auto max-w-full rounded-lg; }
+  .rich-text code { @apply rounded bg-muted px-1.5 py-0.5 text-sm; }
+  .rich-text pre { @apply my-8 overflow-x-auto rounded-lg bg-ink p-4 text-white; }
+  .rich-text a { @apply text-primary underline underline-offset-4 hover:text-[#0c3f73]; }
+}
+
+/* Subtle entrance for hero copy */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-rise {
+  animation: rise-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

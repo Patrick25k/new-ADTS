@@ -2,7 +2,9 @@
 
 import { useState, useEffect } from "react"
 import { Calendar, User, ArrowRight, ChevronDown, Mail, CheckCircle } from "lucide-react"
-import Image from "next/image"
+import Link from "next/link"
+import { PageHero } from "@/components/site/page-hero"
+import { SectionHeading } from "@/components/site/section-heading"
 
 interface BlogPost {
   id: string
@@ -191,135 +193,141 @@ export default function Blog() {
   }
 
   return (
-    <main className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative h-[400px] flex items-center justify-center">
-        <Image
-          src="/images/image5.jpg"
-          alt="ADTS Rwanda blog and insights"
-          fill
-          className="object-cover brightness-50"
-        />
-        <div className="relative z-10 container mx-auto px-4 text-center text-white">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6 text-[#FCB20B]">Blog</h1>
-          <p className="text-xl max-w-3xl mx-auto text-pretty">
-            Insights, updates, and reflections on social transformation in Rwanda
-          </p>
-        </div>
-      </section>
+    <div className="min-h-screen">
+      <PageHero
+        title="Blog"
+        subtitle="Insights, updates, and reflections on social transformation in Rwanda"
+        image="/images/image5.jpg"
+        imageAlt="ADTS Rwanda blog and insights"
+      />
 
       {/* Featured Post */}
       {!isLoading && !error && mainFeaturedPost && (
-        <section className="py-20">
-          <div className="container mx-auto px-4">
-            <div className="max-w-5xl mx-auto">
-              <div className="mb-4 text-sm font-semibold text-primary">Featured Post</div>
-              <div className="grid md:grid-cols-2 gap-8 items-center">
-                <div className="aspect-video rounded-lg overflow-hidden bg-accent">
+        <section className="section bg-white">
+          <div className="site-container">
+            <div className="mx-auto max-w-6xl">
+              <div className="mb-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-text">
+                <span className="rule-gold w-8" aria-hidden />
+                Featured Post
+              </div>
+              <article className="group grid items-center gap-8 md:grid-cols-2 lg:gap-14">
+                <Link
+                  href={`/media/blog/${mainFeaturedPost.id}`}
+                  className="block aspect-[16/10] overflow-hidden rounded-2xl bg-muted"
+                  tabIndex={-1}
+                  aria-hidden
+                >
                   <img
                     src={mainFeaturedPost.image || "/placeholder.svg"}
                     alt={mainFeaturedPost.title}
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   />
-                </div>
+                </Link>
                 <div>
-                  <div className="flex items-center gap-4 text-sm text-foreground/60 mb-3">
-                    <span className="flex items-center gap-1">
+                  <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-foreground/60">
+                    <span className="pill">{mainFeaturedPost.category}</span>
+                    <span className="flex items-center gap-1.5">
                       <Calendar className="h-4 w-4" />
                       {mainFeaturedPost.date}
                     </span>
-                    <span className="flex items-center gap-1">
+                    <span className="flex items-center gap-1.5">
                       <User className="h-4 w-4" />
                       {mainFeaturedPost.author}
                     </span>
                   </div>
-                  <div className="inline-block px-3 py-1 bg-primary/10 text-primary text-xs font-semibold rounded-full mb-3">
-                    {mainFeaturedPost.category}
-                  </div>
-                  <h2 className="text-3xl font-bold mb-4">{mainFeaturedPost.title}</h2>
-                  <p className="text-foreground/70 mb-6">{mainFeaturedPost.excerpt}</p>
-                  <a
+                  <h2 className="t-h2 mb-4 text-ink">
+                    <Link href={`/media/blog/${mainFeaturedPost.id}`} className="transition-colors hover:text-primary">
+                      {mainFeaturedPost.title}
+                    </Link>
+                  </h2>
+                  <p className="mb-7 text-base leading-relaxed text-foreground/70 md:text-[1.0625rem]">{mainFeaturedPost.excerpt}</p>
+                  <Link
                     href={`/media/blog/${mainFeaturedPost.id}`}
-                    className="inline-flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-all"
+                    className="btn btn-primary"
                   >
                     Read More <ArrowRight className="h-4 w-4" />
-                  </a>
+                  </Link>
                 </div>
-              </div>
+              </article>
             </div>
           </div>
         </section>
       )}
 
       {/* Blog Posts Grid */}
-      <section className="py-20 bg-accent/30">
-        <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl font-bold mb-12">Recent Posts</h2>
+      <section className="section bg-sand">
+        <div className="site-container">
+          <div className="mx-auto max-w-6xl">
+            <SectionHeading title="Recent Posts" align="left" />
             {isLoading ? (
-              <div className="text-center py-12">
-                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
-                <p className="text-foreground/60">Loading posts...</p>
+              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3" aria-busy="true">
+                {[0, 1, 2].map((i) => (
+                  <div key={i} className="h-80 animate-pulse rounded-2xl bg-white" />
+                ))}
+                <p className="sr-only">Loading posts...</p>
               </div>
             ) : error ? (
-              <div className="text-center py-12">
-                <p className="text-red-600 mb-4">{error}</p>
+              <div className="rounded-2xl bg-white py-12 text-center">
+                <p className="mb-4 text-red-600">{error}</p>
                 <button
                   onClick={() => window.location.reload()}
-                  className="px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity"
+                  className="btn btn-primary"
                 >
                   Try Again
                 </button>
               </div>
             ) : blogPosts.length === 0 ? (
-              <div className="text-center py-12">
-                <p className="text-foreground/60 mb-4">No blog posts available yet.</p>
+              <div className="rounded-2xl bg-white py-14 text-center">
+                <p className="mb-2 text-foreground/70">No blog posts available yet.</p>
                 <p className="text-sm text-foreground/50">Check back soon for new content!</p>
               </div>
             ) : (
               <>
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                   {displayedPosts.map((post) => (
-                    <div
+                    <article
                       key={post.id}
-                      className="bg-background rounded-lg border overflow-hidden hover:shadow-lg transition-shadow h-full flex flex-col"
+                      className="surface surface-hover group flex h-full flex-col overflow-hidden"
                     >
-                      <div className="aspect-video bg-accent overflow-hidden">
+                      <Link href={`/media/blog/${post.id}`} className="block aspect-[16/10] overflow-hidden bg-muted" tabIndex={-1} aria-hidden>
                         <img
                           src={post.image || "/placeholder.svg"}
                           alt={post.title}
-                          className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                          loading="lazy"
+                          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                         />
-                      </div>
-                      <div className="p-4 flex-1 flex flex-col">
-                        <div className="flex items-center gap-3 text-xs text-foreground/60 mb-2">
+                      </Link>
+                      <div className="flex flex-1 flex-col p-6">
+                        <div className="mb-3 flex flex-wrap items-center gap-3 text-xs text-foreground/60">
+                          <span className="pill">{post.category}</span>
                           <span className="flex items-center gap-1">
-                            <Calendar className="h-3 w-3" />
+                            <Calendar className="h-3.5 w-3.5" />
                             {post.date}
                           </span>
                         </div>
-                        <div className="inline-block px-2 py-1 bg-primary/10 text-primary text-xs font-semibold rounded-full mb-2">
-                          {post.category}
-                        </div>
-                        <h3 className="text-lg font-semibold mb-2 line-clamp-2">{post.title}</h3>
-                        <p className="text-foreground/70 text-sm mb-3 line-clamp-2">{post.excerpt}</p>
-                        <a
+                        <h3 className="t-h4 mb-2 line-clamp-2 text-ink">
+                          <Link href={`/media/blog/${post.id}`} className="transition-colors hover:text-primary">
+                            {post.title}
+                          </Link>
+                        </h3>
+                        <p className="mb-5 line-clamp-3 text-sm leading-relaxed text-foreground/70">{post.excerpt}</p>
+                        <Link
                           href={`/media/blog/${post.id}`}
-                          className="mt-auto inline-flex items-center gap-2 text-primary text-sm font-semibold hover:gap-3 transition-all"
+                          className="link-arrow mt-auto"
                         >
                           Read More <ArrowRight className="h-4 w-4" />
-                        </a>
+                        </Link>
                       </div>
-                    </div>
+                    </article>
                   ))}
                 </div>
-                
+
                 {/* Show More Button */}
                 {hasMorePosts && (
-                  <div className="text-center pt-8">
+                  <div className="pt-10 text-center">
                     <button
                       onClick={() => setShowMore(!showMore)}
-                      className="inline-flex items-center gap-2 px-6 py-3 bg-primary/10 text-primary rounded-lg font-semibold hover:bg-primary/20 transition-colors"
+                      className="btn btn-outline bg-white"
                     >
                       {showMore ? (
                         <>
@@ -342,80 +350,88 @@ export default function Blog() {
       </section>
 
       {/* Newsletter Signup */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center">
-            <div className="flex items-center justify-center mb-6">
-              <Mail className="w-8 h-8 text-primary mr-3" />
-              <h2 className="text-3xl font-bold">Stay Updated</h2>
+      <section className="section bg-ink text-white">
+        <div className="site-container">
+          <div className="mx-auto max-w-3xl text-center">
+            <div className="mx-auto mb-6 inline-flex h-12 w-12 items-center justify-center rounded-full bg-gold/15 text-gold">
+              <Mail className="h-6 w-6" />
             </div>
-            <p className="text-lg text-foreground/80 mb-8 text-pretty">
+            <h2 className="t-h2">Stay Updated</h2>
+            <p className="mx-auto mt-5 mb-9 max-w-2xl text-base leading-relaxed text-white/75 text-pretty md:text-[1.0625rem]">
               Subscribe to receive our latest blog posts, program updates, and stories of transformation directly in
               your inbox.
             </p>
-            
-            <form onSubmit={handleSubscribe} className="space-y-4">
-              <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+
+            <form onSubmit={handleSubscribe} className="mx-auto max-w-2xl">
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <label htmlFor="newsletter-email" className="sr-only">Email</label>
                 <input
+                  id="newsletter-email"
                   type="email"
                   placeholder="Enter your email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   disabled={isSubscribing}
-                  className="flex-1 px-4 py-3 rounded-lg border bg-background focus:outline-none focus:ring-2 focus:ring-primary disabled:opacity-50"
+                  autoComplete="email"
+                  className="h-12 flex-1 rounded-md border border-white/15 bg-white/[0.06] px-4 text-white placeholder:text-white/50 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/40 disabled:opacity-50"
                   required
                 />
+                <label htmlFor="newsletter-name" className="sr-only">Name</label>
                 <input
+                  id="newsletter-name"
                   type="text"
                   placeholder="Your name (optional)"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   disabled={isSubscribing}
-                  className="flex-1 px-4 py-3 rounded-lg border bg-background focus:outline-none focus:ring-2 focus:ring-primary disabled:opacity-50"
+                  autoComplete="name"
+                  className="h-12 flex-1 rounded-md border border-white/15 bg-white/[0.06] px-4 text-white placeholder:text-white/50 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/40 disabled:opacity-50"
                 />
+                <button
+                  type="submit"
+                  disabled={isSubscribing}
+                  className="btn btn-gold h-12 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {isSubscribing ? (
+                    <>
+                      <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent"></div>
+                      Subscribing...
+                    </>
+                  ) : (
+                    <>
+                      <Mail className="h-4 w-4" />
+                      Subscribe
+                    </>
+                  )}
+                </button>
               </div>
-              
-              <button
-                type="submit"
-                disabled={isSubscribing}
-                className="px-8 py-3 bg-primary text-primary-foreground rounded-lg font-semibold hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-2"
-              >
-                {isSubscribing ? (
-                  <>
-                    <div className="animate-spin rounded-full h-4 w-4 border-2 border-current border-t-transparent"></div>
-                    Subscribing...
-                  </>
-                ) : (
-                  <>
-                    <Mail className="w-4 h-4" />
-                    Subscribe
-                  </>
-                )}
-              </button>
             </form>
 
             {/* Subscription Message */}
             {subscriptionMessage && (
-              <div className={`mt-6 p-4 rounded-lg inline-flex items-center gap-2 ${
-                subscriptionMessage.type === 'success' 
-                  ? 'bg-green-100 text-green-800' 
-                  : 'bg-red-100 text-red-800'
-              }`}>
+              <div
+                role="status"
+                className={`mt-6 inline-flex items-center gap-2 rounded-lg p-4 ${
+                  subscriptionMessage.type === 'success'
+                    ? 'bg-green-100 text-green-800'
+                    : 'bg-red-100 text-red-800'
+                }`}
+              >
                 {subscriptionMessage.type === 'success' ? (
-                  <CheckCircle className="w-5 h-5" />
+                  <CheckCircle className="h-5 w-5" />
                 ) : (
-                  <Mail className="w-5 h-5" />
+                  <Mail className="h-5 w-5" />
                 )}
                 <span>{subscriptionMessage.text}</span>
               </div>
             )}
 
-            <p className="text-sm text-foreground/60 mt-6">
+            <p className="mt-6 text-sm text-white/50">
               We respect your privacy. Unsubscribe at any time.
             </p>
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

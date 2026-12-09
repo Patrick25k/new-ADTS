@@ -2,7 +2,11 @@
 
 import { useState, useEffect } from "react"
 import { Heart, TrendingUp, Users, Home, ChevronDown } from "lucide-react"
-import Image from "next/image"
+import Link from "next/link"
+import { PageHero } from "@/components/site/page-hero"
+import { SectionHeading } from "@/components/site/section-heading"
+import { StatRow } from "@/components/site/stat-row"
+import { CtaBand } from "@/components/site/cta-band"
 
 interface StoryItem {
   icon: typeof Heart
@@ -173,28 +177,21 @@ export default function CompassionStories() {
   const hasMoreStories = stories.length > STORIES_PER_PAGE
 
   return (
-    <main className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative h-[400px] flex items-center justify-center">
-        <Image
-          src="/images/act8.jpg"
-          alt="Compassion stories from Rwanda"
-          fill
-          className="object-cover object-[center_30%] brightness-50"
-        />
-        <div className="relative z-10 container mx-auto px-4 text-center text-white">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6 text-[#FCB20B]">Compassion Stories</h1>
-          <p className="text-xl max-w-3xl mx-auto text-pretty">
-            Real stories of transformation, hope, and empowerment from the people we serve
-          </p>
-        </div>
-      </section>
+    <div className="min-h-screen">
+      <PageHero
+        title="Compassion Stories"
+        subtitle="Real stories of transformation, hope, and empowerment from the people we serve"
+        image="/images/act8.jpg"
+        imageAlt="Compassion stories from Rwanda"
+        imagePosition="center 30%"
+      />
 
       {/* Introduction */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <p className="text-lg text-foreground/80 text-pretty">
+      <section className="section bg-white">
+        <div className="site-container">
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="rule-gold mx-auto mb-8" aria-hidden />
+            <p className="t-lead text-ink/85 text-pretty">
               These are not just statistics—they are real people with real stories. Behind every number is a life
               transformed, a family restored, a community empowered. These testimonies demonstrate the power of
               community-driven transformation and the impact of walking alongside people in their journey toward
@@ -205,72 +202,82 @@ export default function CompassionStories() {
       </section>
 
       {/* Stories */}
-      <section className="py-20 bg-accent/30">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
+      <section className="section bg-sand">
+        <div className="site-container">
+          <div className="mx-auto max-w-5xl">
             {isLoading ? (
-              <div className="text-center py-12">
-                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
-                <p className="text-foreground/60">Loading stories...</p>
+              <div className="space-y-8" aria-busy="true">
+                {[0, 1].map((i) => (
+                  <div key={i} className="h-72 animate-pulse rounded-2xl bg-white" />
+                ))}
+                <p className="sr-only">Loading stories...</p>
               </div>
             ) : error ? (
-              <div className="text-center py-12">
-                <p className="text-red-600 mb-4">{error}</p>
+              <div className="mb-10 rounded-2xl bg-white py-8 text-center">
+                <p className="mb-4 text-red-600">{error}</p>
                 <button
                   onClick={() => window.location.reload()}
-                  className="px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity"
+                  className="btn btn-primary"
                 >
                   Try Again
                 </button>
               </div>
             ) : stories.length === 0 ? (
-              <div className="text-center py-12">
-                <p className="text-foreground/60 mb-4">No stories available yet.</p>
+              <div className="rounded-2xl bg-white py-14 text-center">
+                <p className="mb-2 text-foreground/70">No stories available yet.</p>
                 <p className="text-sm text-foreground/50">Check back soon for inspiring stories of transformation!</p>
               </div>
             ) : (
               <>
-                <div className="space-y-12">
+                <div className="space-y-8 md:space-y-10">
                   {displayedStories.map((item, index) => {
                     const Icon = item.icon
                     return (
-                      <div key={index} className="bg-background rounded-lg border p-8">
+                      <article
+                        key={index}
+                        className={`grid overflow-hidden rounded-2xl border border-border bg-white ${item.image ? "lg:grid-cols-5" : ""}`}
+                      >
                         {item.image && (
-                          <div className="mb-6 rounded-lg overflow-hidden bg-accent/30 h-56">
+                          <div className="relative min-h-60 bg-muted lg:col-span-2">
                             <img
                               src={item.image}
                               alt={item.title}
-                              className="w-full h-full object-cover"
+                              loading="lazy"
+                              className="absolute inset-0 h-full w-full object-cover"
                             />
                           </div>
                         )}
-                        <div className="flex items-start gap-4 mb-6">
-                          <div className="flex-shrink-0 w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                            <Icon className="h-6 w-6 text-primary" />
+                        <div className={`p-8 md:p-10 ${item.image ? "lg:col-span-3" : ""}`}>
+                          <div className="mb-6 flex items-start gap-4">
+                            <div className="icon-badge">
+                              <Icon className="h-5 w-5" />
+                            </div>
+                            <div>
+                              <div className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-gold-text">{item.category}</div>
+                              <h2 className="t-h2 text-ink">{item.title}</h2>
+                            </div>
                           </div>
-                          <div>
-                            <div className="text-sm font-semibold text-primary mb-1">{item.category}</div>
-                            <h2 className="text-2xl font-bold mb-2">{item.title}</h2>
+                          <div className="space-y-5">
+                            <p className="t-quote border-l-4 border-gold pl-5 italic text-ink/80">{item.excerpt}</p>
+                            <p className="leading-[1.8] text-foreground/75">{item.story}</p>
+                            {item.impact && (
+                              <div className="border-t border-border pt-5">
+                                <p className="text-sm font-semibold text-primary">Impact: {item.impact}</p>
+                              </div>
+                            )}
                           </div>
                         </div>
-                        <div className="space-y-4">
-                          <p className="text-lg text-foreground/80 italic border-l-4 border-primary pl-4">{item.excerpt}</p>
-                          <p className="text-foreground/70 leading-relaxed">{item.story}</p>
-                          <div className="pt-4 border-t">
-                            <p className="text-sm font-semibold text-primary">Impact: {item.impact}</p>
-                          </div>
-                        </div>
-                      </div>
+                      </article>
                     )
                   })}
                 </div>
 
                 {/* Show More Button */}
                 {hasMoreStories && (
-                  <div className="text-center pt-8">
+                  <div className="pt-10 text-center">
                     <button
                       onClick={() => setShowMore(!showMore)}
-                      className="inline-flex items-center gap-2 px-6 py-3 bg-primary/10 text-primary rounded-lg font-semibold hover:bg-primary/20 transition-colors"
+                      className="btn btn-outline bg-white"
                     >
                       {showMore ? (
                         <>
@@ -293,61 +300,39 @@ export default function CompassionStories() {
       </section>
 
       {/* Impact Stats */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl font-bold mb-12">Stories Behind the Numbers</h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-              <div>
-                <div className="text-4xl font-bold text-primary mb-2">140K+</div>
-                <div className="text-sm text-foreground/70">People Reached</div>
-                <div className="text-xs text-foreground/50 mt-1">Each with their own story</div>
-              </div>
-              <div>
-                <div className="text-4xl font-bold text-primary mb-2">86K+</div>
-                <div className="text-sm text-foreground/70">Women Empowered</div>
-                <div className="text-xs text-foreground/50 mt-1">Each building a better future</div>
-              </div>
-              <div>
-                <div className="text-4xl font-bold text-primary mb-2">76K+</div>
-                <div className="text-sm text-foreground/70">Reached by EDV</div>
-                <div className="text-xs text-foreground/50 mt-1">Families finding peace</div>
-              </div>
-              <div>
-                <div className="text-4xl font-bold text-primary mb-2">600+</div>
-                <div className="text-sm text-foreground/70">Teen Mothers</div>
-                <div className="text-xs text-foreground/50 mt-1">Hope restored</div>
-              </div>
-            </div>
+      <section className="section bg-white">
+        <div className="site-container">
+          <div className="mx-auto max-w-5xl">
+            <SectionHeading title="Stories Behind the Numbers" />
+            <StatRow
+              className="border border-border"
+              items={[
+                { value: "140K+", label: "People Reached", note: "Each with their own story" },
+                { value: "86K+", label: "Women Empowered", note: "Each building a better future" },
+                { value: "76K+", label: "Reached by EDV", note: "Families finding peace" },
+                { value: "600+", label: "Teen Mothers", note: "Hope restored" },
+              ]}
+            />
           </div>
         </div>
       </section>
 
-      {/* Call to Action */}
-      <section className="py-20 bg-primary text-primary-foreground">
-        <div className="container mx-auto px-4 text-center">
-          <div className="max-w-3xl mx-auto">
-            <h2 className="text-3xl font-bold mb-6">Be Part of More Stories Like These</h2>
-            <p className="text-lg mb-8 text-pretty">
-              Your support can help write the next chapter of transformation for families and communities across Rwanda.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href="/get-involved"
-                className="inline-block px-8 py-3 bg-background text-foreground rounded-lg font-semibold hover:opacity-90 transition-opacity"
-              >
-                Get Involved
-              </a>
-              <a
-                href="/contact"
-                className="inline-block px-8 py-3 border-2 border-background text-background rounded-lg font-semibold hover:bg-background hover:text-foreground transition-colors"
-              >
-                Contact Us
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
+      <CtaBand
+        title="Be Part of More Stories Like These"
+        tone="blue"
+        actions={
+          <>
+            <Link href="/get-involved" className="btn btn-gold">
+              Get Involved
+            </Link>
+            <Link href="/contact" className="btn btn-outline-light">
+              Contact Us
+            </Link>
+          </>
+        }
+      >
+        Your support can help write the next chapter of transformation for families and communities across Rwanda.
+      </CtaBand>
+    </div>
   )
 }

@@ -1,90 +1,85 @@
-import { FileText, Briefcase, BarChart3 } from "lucide-react"
+import { FileText, Briefcase, BarChart3, ArrowRight } from "lucide-react"
 import Link from "next/link"
+import { PageHero } from "@/components/site/page-hero"
+import { SectionHeading } from "@/components/site/section-heading"
+import { StatRow } from "@/components/site/stat-row"
+
+const categories = [
+  {
+    href: "/publications/tender",
+    icon: FileText,
+    title: "Tenders",
+    text: "View current procurement opportunities and tender announcements from ADTS Rwanda.",
+    cta: "View Tenders",
+  },
+  {
+    href: "/publications/jobs",
+    icon: Briefcase,
+    title: "Jobs",
+    text: "Explore career opportunities and join our team in transforming lives across Rwanda.",
+    cta: "View Jobs",
+  },
+  {
+    href: "/publications/reports",
+    icon: BarChart3,
+    title: "Reports",
+    text: "Access our annual reports, program evaluations, and research documentation.",
+    cta: "View Reports",
+  },
+]
 
 export default function Publications() {
   return (
-    <main className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-20">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 text-[#FCB20B]">Publications</h1>
-            <p className="text-xl text-foreground/80 text-pretty">
-              Access our reports, tenders, and career opportunities
-            </p>
-          </div>
-        </div>
-      </section>
+    <div className="min-h-screen">
+      <PageHero
+        title="Publications"
+        subtitle="Access our reports, tenders, and career opportunities"
+      />
 
       {/* Publications Categories */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            <Link
-              href="/publications/tender"
-              className="group p-8 rounded-lg border bg-card hover:shadow-lg transition-all"
-            >
-              <FileText className="h-12 w-12 text-primary mb-4 group-hover:scale-110 transition-transform" />
-              <h2 className="text-2xl font-bold mb-3">Tenders</h2>
-              <p className="text-foreground/70 mb-4">
-                View current procurement opportunities and tender announcements from ADTS Rwanda.
-              </p>
-              <span className="text-primary font-semibold group-hover:underline">View Tenders →</span>
-            </Link>
-
-            <Link
-              href="/publications/jobs"
-              className="group p-8 rounded-lg border bg-card hover:shadow-lg transition-all"
-            >
-              <Briefcase className="h-12 w-12 text-primary mb-4 group-hover:scale-110 transition-transform" />
-              <h2 className="text-2xl font-bold mb-3">Jobs</h2>
-              <p className="text-foreground/70 mb-4">
-                Explore career opportunities and join our team in transforming lives across Rwanda.
-              </p>
-              <span className="text-primary font-semibold group-hover:underline">View Jobs →</span>
-            </Link>
-
-            <Link
-              href="/publications/reports"
-              className="group p-8 rounded-lg border bg-card hover:shadow-lg transition-all"
-            >
-              <BarChart3 className="h-12 w-12 text-primary mb-4 group-hover:scale-110 transition-transform" />
-              <h2 className="text-2xl font-bold mb-3">Reports</h2>
-              <p className="text-foreground/70 mb-4">
-                Access our annual reports, program evaluations, and research documentation.
-              </p>
-              <span className="text-primary font-semibold group-hover:underline">View Reports →</span>
-            </Link>
+      <section className="section bg-white">
+        <div className="site-container">
+          <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-3 lg:gap-8">
+            {categories.map(({ href, icon: Icon, title, text, cta }) => (
+              <Link
+                key={href}
+                href={href}
+                className="surface surface-hover group relative flex flex-col p-8 md:p-9"
+              >
+                <span aria-hidden className="absolute inset-x-8 top-0 h-[3px] rounded-b-full bg-gold" />
+                <div className="icon-badge mb-7 h-12 w-12 transition-colors group-hover:bg-primary group-hover:text-white">
+                  <Icon className="h-6 w-6" />
+                </div>
+                <h2 className="t-h3 mb-3 text-ink">{title}</h2>
+                <p className="mb-7 flex-1 leading-relaxed text-foreground/70">{text}</p>
+                <span className="link-arrow">
+                  {cta} <ArrowRight className="h-4 w-4" aria-hidden />
+                </span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
       {/* About Our Publications */}
-      <section className="py-20 bg-accent/30">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold mb-8 text-center">Transparency & Accountability</h2>
-            <p className="text-lg text-foreground/80 mb-6 text-center text-pretty">
-              At ADTS Rwanda, we are committed to transparency and accountability in all our operations. Our
-              publications section provides access to key organizational documents, opportunities, and impact reports.
-            </p>
-            <div className="grid md:grid-cols-3 gap-6 mt-12">
-              <div className="text-center">
-                <div className="text-4xl font-bold text-primary mb-2">27+</div>
-                <div className="text-sm text-foreground/70">Years of Documented Impact</div>
-              </div>
-              <div className="text-center">
-                <div className="text-4xl font-bold text-primary mb-2">100%</div>
-                <div className="text-sm text-foreground/70">Transparent Reporting</div>
-              </div>
-              <div className="text-center">
-                <div className="text-4xl font-bold text-primary mb-2">RGB</div>
-                <div className="text-sm text-foreground/70">Compliant & Registered</div>
-              </div>
-            </div>
+      <section className="section bg-sand">
+        <div className="site-container">
+          <div className="mx-auto max-w-5xl">
+            <SectionHeading
+              title="Transparency & Accountability"
+              intro="At ADTS Rwanda, we are committed to transparency and accountability in all our operations. Our publications section provides access to key organizational documents, opportunities, and impact reports."
+            />
+            <StatRow
+              className="border border-border"
+              items={[
+                { value: "28", label: "Years of Documented Impact" },
+                { value: "100%", label: "Transparent Reporting" },
+                { value: "RGB", label: "Compliant & Registered" },
+              ]}
+            />
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

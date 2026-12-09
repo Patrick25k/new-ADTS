@@ -1,5 +1,6 @@
-import { CheckCircle2 } from "lucide-react"
-import Image from "next/image"
+import { PageHero } from "@/components/site/page-hero"
+import { SectionHeading } from "@/components/site/section-heading"
+import { StatRow } from "@/components/site/stat-row"
 
 export default function WhatMakesUsDifferent() {
   const differentiators = [
@@ -31,7 +32,7 @@ export default function WhatMakesUsDifferent() {
     {
       title: "Proven Track Record",
       description:
-        "Over 23 years of continuous service, we've reached 140,000+ people, empowered 86,000+ women, and created lasting transformation in families and communities.",
+        "Over 28 years of continuous service, we've reached 140,000+ people, empowered 86,000+ women, and created lasting transformation in families and communities.",
     },
     {
       title: "Strong Partnerships",
@@ -46,36 +47,26 @@ export default function WhatMakesUsDifferent() {
   ]
 
   return (
-    <main className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative h-[400px] flex items-center justify-center">
-        <Image
-          src="/images/image_29.jpeg"
-          alt="ADTS Rwanda community diversity"
-          fill
-          className="object-cover brightness-50"
-        />
-        <div className="relative z-10 container mx-auto px-4 text-center text-[#FCB20B]">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6 text-[#FCB20B] ">What Makes Us Different?</h1>
-          <p className="text-xl max-w-3xl mx-auto text-pretty text-white/90">
-            ADTS Rwanda stands apart through our unique combination of proven methodologies, community-driven
-            approaches, and unwavering commitment to sustainable transformation.
-          </p>
-        </div>
-      </section>
+    <div className="min-h-screen">
+      <PageHero
+        title="What Makes Us Different?"
+        subtitle="ADTS Rwanda stands apart through our unique combination of proven methodologies, community-driven approaches, and unwavering commitment to sustainable transformation."
+        image="/images/image_29.jpeg"
+        imageAlt="ADTS Rwanda community diversity"
+      />
 
       {/* Differentiators Grid */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+      <section className="section bg-white">
+        <div className="site-container">
+          <div className="mx-auto grid max-w-6xl gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-2">
             {differentiators.map((item, index) => (
-              <div key={index} className="flex gap-4 p-6 rounded-lg border bg-card hover:shadow-lg transition-shadow">
-                <div className="flex-shrink-0">
-                  <CheckCircle2 className="h-6 w-6 text-primary" />
-                </div>
+              <div key={index} className="flex gap-6 bg-white p-8 md:p-10">
+                <span className="t-h4 text-gold-text">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
                 <div>
-                  <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
-                  <p className="text-foreground/70">{item.description}</p>
+                  <h3 className="t-h4 mb-3 text-ink">{item.title}</h3>
+                  <p className="leading-relaxed text-foreground/70">{item.description}</p>
                 </div>
               </div>
             ))}
@@ -84,11 +75,11 @@ export default function WhatMakesUsDifferent() {
       </section>
 
       {/* Our Values Section */}
-      <section className="py-20 bg-accent/30">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold mb-12 text-center">Our Core Values</h2>
-            <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+      <section className="section bg-sand">
+        <div className="site-container">
+          <div className="mx-auto max-w-4xl">
+            <SectionHeading title="Our Core Values" />
+            <ul className="flex flex-wrap justify-center gap-3">
               {[
                 "Innovation",
                 "Integrity",
@@ -98,46 +89,38 @@ export default function WhatMakesUsDifferent() {
                 "Solidarity",
                 "Credibility",
               ].map((value) => (
-                <div key={value} className="bg-background p-6 rounded-lg text-center border">
-                  <h3 className="font-semibold text-lg">{value}</h3>
-                </div>
+                <li
+                  key={value}
+                  className="rounded-full border border-border bg-white px-6 py-3"
+                >
+                  <h3 className="t-h4 text-ink">{value}</h3>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
       </section>
 
       {/* Impact Statement */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl font-bold mb-6">Transforming Lives Since 1998</h2>
-            <p className="text-lg text-foreground/80 mb-8 text-pretty">
-              What truly sets us apart is our deep commitment to walking alongside communities in their journey toward
-              self-reliance and dignity. We don't just deliver programs—we facilitate transformation from within,
-              ensuring that change is sustainable, community-owned, and rooted in local wisdom and strength.
-            </p>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-              <div>
-                <div className="text-4xl font-bold text-primary mb-2">27+</div>
-                <div className="text-sm text-foreground/70">Years of Service</div>
-              </div>
-              <div>
-                <div className="text-4xl font-bold text-primary mb-2">140K+</div>
-                <div className="text-sm text-foreground/70">People Reached</div>
-              </div>
-              <div>
-                <div className="text-4xl font-bold text-primary mb-2">86K+</div>
-                <div className="text-sm text-foreground/70">Women Empowered</div>
-              </div>
-              <div>
-                <div className="text-4xl font-bold text-primary mb-2">600+</div>
-                <div className="text-sm text-foreground/70">Teen Mothers Trained</div>
-              </div>
-            </div>
+      <section className="section bg-white">
+        <div className="site-container">
+          <div className="mx-auto max-w-5xl">
+            <SectionHeading
+              title="Transforming Lives Since 1998"
+              intro="What truly sets us apart is our deep commitment to walking alongside communities in their journey toward self-reliance and dignity. We don't just deliver programs—we facilitate transformation from within, ensuring that change is sustainable, community-owned, and rooted in local wisdom and strength."
+            />
+            <StatRow
+              className="border border-border"
+              items={[
+                { value: "28", label: "Years of Service" },
+                { value: "140K+", label: "People Reached" },
+                { value: "86K+", label: "Women Empowered" },
+                { value: "600+", label: "Teen Mothers Trained" },
+              ]}
+            />
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

@@ -1,8 +1,9 @@
 "use client";
 
-import Image from "next/image";
+import { PageHero } from "@/components/site/page-hero";
+import { SectionHeading } from "@/components/site/section-heading";
 import { useState, useEffect } from "react";
-import { ArrowLeft, ArrowRight, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, Play, X } from "lucide-react";
 
 interface GalleryImage {
   id: string;
@@ -177,145 +178,126 @@ export default function GalleryPage() {
 
   return (
     <div className="flex flex-col">
-      {/* Hero Section */}
-      {/* Hero Section */}
-      <section className="relative h-[400px] flex items-center justify-center">
-        <Image
-          src="/images/image_22.jpeg"
-          alt="Children learning in Rwanda"
-          fill
-          className="object-cover object-[center] brightness-50"
-        />
-        <div className="container mx-auto px-4 z-10 text-center">
-          <h1 className="text-5xl md:text-6xl font-bold text-[#FCB20B] mb-4">
-            GALLERY
-          </h1>
-          <p className="text-xl text-background/90 max-w-2xl mx-auto">
-            Witness the transformation and impact of our work in communities
-            across Rwanda
-          </p>
-        </div>
-      </section>
+      <PageHero
+        title="GALLERY"
+        subtitle="Witness the transformation and impact of our work in communities across Rwanda"
+        image="/images/image_22.jpeg"
+        imageAlt="Children learning in Rwanda"
+      />
 
       {/* Gallery Grid */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold mb-4">OUR WORK IN ACTION</h2>
-              <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-                These images capture the spirit of transformation, hope, and
-                empowerment that defines our mission. Every photo tells a story
-                of lives changed and communities strengthened.
-              </p>
-            </div>
+      <section className="section bg-white">
+        <div className="site-container">
+          <SectionHeading
+            title="OUR WORK IN ACTION"
+            intro="These images capture the spirit of transformation, hope, and empowerment that defines our mission. Every photo tells a story of lives changed and communities strengthened."
+          />
 
-            <div className="relative">
-              {/* Side arrows centered vertically */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+            {isLoading ? (
+              <>
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <div key={i} className="aspect-[4/3] animate-pulse rounded-xl bg-muted" />
+                ))}
+                <p className="sr-only">Loading gallery...</p>
+              </>
+            ) : pageItems.length === 0 ? (
+              <div className="col-span-full rounded-2xl bg-sand py-16 text-center">
+                <p className="text-muted-foreground">
+                  No items available in the gallery.
+                </p>
+              </div>
+            ) : (
+              pageItems.map((item: Img, index: number) => {
+                const itemData = items[start + index];
+                return (
+                  <figure key={start + index} className="m-0">
+                    <button
+                      type="button"
+                      onClick={() => openModal(index)}
+                      className="group relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-xl bg-muted"
+                      aria-label={`Open ${item.alt || "gallery item"}`}
+                    >
+                      <img
+                        src={item.src || "/images/image_22.jpeg"}
+                        alt={item.alt}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                      />
+                      {itemData?.type === "video" && (
+                        <div className="absolute inset-0 flex items-center justify-center bg-ink/25 transition-colors group-hover:bg-ink/40">
+                          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 shadow-lg">
+                            <Play className="ml-1 h-7 w-7 fill-ink text-ink" />
+                          </span>
+                        </div>
+                      )}
+                      <figcaption className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/40 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
+                    </button>
+                  </figure>
+                );
+              })
+            )}
+          </div>
+
+          {/* Pagination */}
+          {pageCount > 1 && (
+            <div className="mt-10 flex items-center justify-center gap-4">
               <button
                 aria-label="Previous page"
-                className="absolute left-[-50px] top-[48%] -translate-y-1/2 z-20 p-3 rounded-full bg-primary hover:bg-secondary/95 shadow-md disabled:opacity-40 hover:cursor-pointer"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border text-ink transition-colors hover:cursor-pointer hover:border-primary hover:bg-brand-blue-soft disabled:pointer-events-none disabled:opacity-40"
                 onClick={() => setPage((p) => Math.max(0, p - 1))}
                 disabled={page <= 0}
               >
-                <ArrowLeft className="h-6 w-6 text-foreground" />
+                <ArrowLeft className="h-5 w-5" />
               </button>
-
+              <span className="min-w-24 text-center text-sm font-medium text-muted-foreground">
+                Page {page + 1} / {pageCount}
+              </span>
               <button
                 aria-label="Next page"
-                className="absolute right-[-50px] top-[48%] -translate-y-1/2 z-20 p-3 rounded-full bg-primary/80 hover:bg-secondary/95 shadow-md disabled:opacity-40 hover:cursor-pointer"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border text-ink transition-colors hover:cursor-pointer hover:border-primary hover:bg-brand-blue-soft disabled:pointer-events-none disabled:opacity-40"
                 onClick={() => setPage((p) => Math.min(pageCount - 1, p + 1))}
                 disabled={page >= pageCount - 1}
               >
-                <ArrowRight className="h-6 w-6 text-foreground" />
+                <ArrowRight className="h-5 w-5" />
               </button>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {isLoading ? (
-                  <div className="col-span-full text-center py-12">
-                    <p className="text-muted-foreground">Loading gallery...</p>
-                  </div>
-                ) : pageItems.length === 0 ? (
-                  <div className="col-span-full text-center py-12">
-                    <p className="text-muted-foreground">
-                      No items available in the gallery.
-                    </p>
-                  </div>
-                ) : (
-                  pageItems.map((item: Img, index: number) => {
-                    const itemData = items[start + index];
-                    return (
-                      <figure
-                        key={start + index}
-                        className="relative aspect-[4/3] overflow-hidden rounded-lg group cursor-zoom-in hover:shadow-xl transition-shadow"
-                        onClick={() => openModal(index)}
-                      >
-                        <img
-                          src={item.src || "/images/image_22.jpeg"}
-                          alt={item.alt}
-                          className="w-full h-full object-cover"
-                        />
-                        {itemData?.type === "video" && (
-                          <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/40 transition-colors">
-                            <Play className="w-16 h-16 text-white fill-white opacity-80 group-hover:opacity-100 transition-opacity" />
-                          </div>
-                        )}
-                        <figcaption className="absolute inset-0 bg-gradient-to-t from-foreground/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
-                      </figure>
-                    );
-                  })
-                )}
-              </div>
-
-              {/* Page indicator centered below grid */}
-              <div className="flex items-center justify-center mt-4">
-                <span className="text-sm text-muted-foreground">
-                  Page {page + 1} / {pageCount}
-                </span>
-              </div>
             </div>
-          </div>
+          )}
         </div>
       </section>
 
       {/* Lightbox Modal */}
       {modalIndex !== null && currentItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div
+          className="fixed inset-0 z-[60] flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={currentItem.title}
+        >
           <div
-            className="absolute inset-0 bg-black/70"
+            className="absolute inset-0 bg-ink/90 backdrop-blur-sm"
             onClick={closeModal}
             aria-hidden
           />
 
-          <div className="relative max-w-5xl w-full mx-4">
-            <button
-              aria-label="Close"
-              className="absolute right-[-5px] top-[-10px] z-50 p-2 rounded-full text-primary hover:cursor-pointer hover:text-secondary font-extrabold text-2xl"
-              onClick={closeModal}
-            >
-              ✕
-            </button>
+          <button
+            aria-label="Close"
+            className="absolute right-4 top-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:cursor-pointer hover:bg-white/20"
+            onClick={closeModal}
+          >
+            <X className="h-6 w-6" />
+          </button>
 
-            <button
-              aria-label="Previous page"
-              className="absolute left-2 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-primary hover:bg-secondary/95 shadow-md disabled:opacity-40 hover:cursor-pointer"
-              onClick={(e) => {
-                e.stopPropagation();
-                showPrev();
-              }}
-            >
-              <ArrowLeft className="h-6 w-6 text-foreground" />
-            </button>
-
-            <div className="bg-black rounded">
+          <div className="relative w-full max-w-5xl">
+            <div className="overflow-hidden rounded-xl bg-black">
               {currentItem.type === "image" ? (
                 <img
                   src={currentItem.imageUrl || ""}
                   alt={currentItem.altText || currentItem.title}
-                  className="w-full h-[70vh] object-contain mx-auto"
+                  className="mx-auto h-[70vh] w-full object-contain"
                 />
               ) : (
-                <div className="w-full h-[70vh] flex items-center justify-center">
+                <div className="aspect-video w-full">
                   <iframe
                     width="100%"
                     height="100%"
@@ -324,49 +306,60 @@ export default function GalleryPage() {
                     frameBorder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
-                    className="rounded"
+                    className="h-full w-full"
                   />
                 </div>
               )}
             </div>
+            {currentItem.title && (
+              <p className="mt-4 text-center text-sm text-white/80">{currentItem.title}</p>
+            )}
 
             <button
+              aria-label="Previous page"
+              className="absolute left-2 top-1/2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-ink shadow-md transition-colors hover:cursor-pointer hover:bg-gold md:-left-16"
+              onClick={(e) => {
+                e.stopPropagation();
+                showPrev();
+              }}
+            >
+              <ArrowLeft className="h-5 w-5" />
+            </button>
+            <button
               aria-label="Next page"
-              className="absolute right-2 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-primary/80 hover:bg-secondary/95 shadow-md disabled:opacity-40 hover:cursor-pointer"
+              className="absolute right-2 top-1/2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-ink shadow-md transition-colors hover:cursor-pointer hover:bg-gold md:-right-16"
               onClick={(e) => {
                 e.stopPropagation();
                 showNext();
               }}
             >
-              <ArrowRight className="h-6 w-6 text-foreground" />
+              <ArrowRight className="h-5 w-5" />
             </button>
           </div>
         </div>
       )}
 
       {/* Impact Statement */}
-      <section className="py-20 bg-muted/30">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="mb-8">
-              <div className="flex flex-col items-center mb-6">
-                <span className="text-3xl font-bold">ADTS</span>
-                <span className="text-lg font-semibold text-primary">
-                  RWANDA
-                </span>
-              </div>
+      <section className="section bg-sand">
+        <div className="site-container">
+          <div className="mx-auto max-w-3xl text-center">
+            <div className="mb-8 flex flex-col items-center">
+              <span className="t-num text-ink">ADTS</span>
+              <span className="mt-1 text-xs font-bold tracking-[0.32em] text-primary">
+                RWANDA
+              </span>
             </div>
-            <p className="text-xl text-muted-foreground leading-relaxed mb-8">
+            <p className="t-lead mb-10 text-ink/85">
               Changing lives means moving at your heart's rhythm. We're here for
               creating that. We are here for our partners and for the society.
               We are here to make sure that we give opportunities to change,
               grow and develop. We're here for the people of Rwanda.
             </p>
-            <div className="flex flex-wrap gap-4 justify-center text-sm text-muted-foreground">
-              <span>27+ Years of Service</span>
-              <span>•</span>
+            <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm font-medium text-muted-foreground">
+              <span>28 Years of Service</span>
+              <span className="text-gold-text" aria-hidden>•</span>
               <span>140K+ People Reached</span>
-              <span>•</span>
+              <span className="text-gold-text" aria-hidden>•</span>
               <span>86K+ Women Empowered</span>
             </div>
           </div>

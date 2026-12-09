@@ -1,7 +1,7 @@
 "use client";
 
-import { Play } from "lucide-react";
-import Image from "next/image";
+import { PageHero } from "@/components/site/page-hero";
+import { SectionHeading } from "@/components/site/section-heading";
 import { useState, useEffect } from "react";
 import VideoNavigator from "@/components/VideoNavigator";
 
@@ -46,90 +46,55 @@ export default function Videos() {
     loadVideos();
   }, []);
 
-  if (isLoading) {
-    return (
-      <main className="min-h-screen">
-        <section className="relative h-[400px] flex items-center justify-center">
-          <Image
-            src="/images/image_30.jpeg"
-            alt="ADTS Rwanda video stories"
-            fill
-            className="object-cover brightness-50"
-          />
-          <div className="relative z-10 container mx-auto px-4 text-center text-white">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 text-[#FCB20B]">
-              Videos
-            </h1>
-            <p className="text-xl mb-8">
-              Discover inspiring stories from our work across Rwanda
-            </p>
-          </div>
-        </section>
-
-        <div className="container mx-auto px-4 py-12">
-          <div className="text-center">
-            <p className="text-lg text-gray-600">Loading videos...</p>
-          </div>
-        </div>
-      </main>
-    );
-  }
-
   return (
-    <main className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative h-[400px] flex items-center justify-center">
-        <Image
-          src="/images/image_30.jpeg"
-          alt="ADTS Rwanda video stories"
-          fill
-          className="object-cover brightness-50"
-        />
-        <div className="relative z-10 container mx-auto px-4 text-center text-white">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6 text-[#FCB20B]">
-            Videos
-          </h1>
-          <p className="text-xl max-w-3xl mx-auto text-pretty">
-            Watch stories of transformation, hope, and empowerment from across
-            Rwanda
-          </p>
-        </div>
-      </section>
+    <div className="min-h-screen">
+      <PageHero
+        title="Videos"
+        subtitle={
+          isLoading
+            ? "Discover inspiring stories from our work across Rwanda"
+            : "Watch stories of transformation, hope, and empowerment from across Rwanda"
+        }
+        image="/images/image_30.jpeg"
+        imageAlt="ADTS Rwanda video stories"
+      />
 
       {/* Embedded YouTube */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            {/* Description block above video */}
-            <div className="mb-6 text-center">
-              <h2 className="text-4xl font-bold mb-4">OUR FEATURED VIDEOS</h2>
-            </div>
+      <section className="section bg-white">
+        <div className="site-container">
+          <div className="mx-auto max-w-5xl">
+            <SectionHeading title="OUR FEATURED VIDEOS" className="mb-10" />
 
-            <VideoNavigator videos={videos} />
+            {isLoading ? (
+              <div aria-busy="true">
+                <div className="aspect-video w-full animate-pulse rounded-2xl bg-muted" />
+                <p className="mt-6 text-center text-muted-foreground">Loading videos...</p>
+              </div>
+            ) : (
+              <VideoNavigator videos={videos} />
+            )}
           </div>
         </div>
       </section>
 
       {/* Call to Action */}
-      <section className="py-20 bg-accent/30">
-        <div className="container mx-auto px-4 text-center">
-          <div className="max-w-3xl mx-auto">
-            <h2 className="text-3xl font-bold mb-6">
-              Want to Share Your Story?
-            </h2>
-            <p className="text-lg text-foreground/80 mb-8 text-pretty">
-              If you've been impacted by ADTS Rwanda's programs and would like
-              to share your testimony, we'd love to hear from you.
-            </p>
+      <section className="section bg-sand">
+        <div className="site-container">
+          <div className="mx-auto max-w-3xl text-center">
+            <SectionHeading
+              title="Want to Share Your Story?"
+              intro="If you've been impacted by ADTS Rwanda's programs and would like to share your testimony, we'd love to hear from you."
+              className="mb-9"
+            />
             <a
               href="mailto:rwandaadts@gmail.com?subject=Video Testimony"
-              className="inline-block px-8 py-3 bg-primary text-primary-foreground rounded-lg font-semibold hover:opacity-90 transition-opacity"
+              className="btn btn-primary"
             >
               Contact Us
             </a>
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

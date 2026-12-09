@@ -59,8 +59,8 @@ export default function VideoNavigator({ videos }: VideoNavigatorProps) {
 
   if (videos.length === 0) {
     return (
-      <div className="text-center py-12">
-        <p className="text-xl text-gray-600">
+      <div className="rounded-2xl bg-sand px-6 py-16 text-center">
+        <p className="text-base text-muted-foreground md:text-[1.0625rem]">
           No published videos available at the moment. Please check back later.
         </p>
       </div>
@@ -68,63 +68,65 @@ export default function VideoNavigator({ videos }: VideoNavigatorProps) {
   }
 
   return (
-    <div className="relative">
-      {/* Navigation Arrows */}
-      {videos.length > 1 && (
-        <>
-          <button
-            onClick={goToPrevious}
-            className="absolute left-[-50px] top-1/2 -translate-y-1/2 z-10 bg-primary/90 hover:bg-secondary hover:cursor-pointer text-gray-800 rounded-full p-3 shadow-lg transition-all hover:scale-110"
-            aria-label="Previous video"
-          >
-            <ChevronLeft className="w-6 h-6" />
-          </button>
-          <button
-            onClick={goToNext}
-            className="absolute right-[-50px] top-1/2 -translate-y-1/2 z-10 bg-primary/90 hover:bg-secondary hover:cursor-pointer text-gray-800 rounded-full p-3 shadow-lg transition-all hover:scale-110"
-            aria-label="Next video"
-          >
-            <ChevronRight className="w-6 h-6" />
-          </button>
-        </>
-      )}
-
-      {/* Video Counter */}
-      {videos.length > 1 && (
-        <div className="text-center mb-4">
-          <p className="text-sm text-gray-600">
-            Video {currentIndex + 1} of {videos.length}
-          </p>
-        </div>
-      )}
-
+    <div>
       {/* Video Player */}
       {youtubeId ? (
         <>
-          <div className="aspect-video w-full rounded-lg overflow-hidden shadow-lg">
+          <div className="aspect-video w-full overflow-hidden rounded-2xl bg-ink shadow-[0_30px_60px_-30px_rgba(11,28,48,0.55)]">
             <iframe
-              className="w-full h-full"
+              className="h-full w-full"
               src={`https://www.youtube.com/embed/${youtubeId}`}
               title={currentVideo.title}
               frameBorder="0"
+              loading="lazy"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
             />
           </div>
-          <h2 className="text-2xl font-semibold mt-6">
-            {currentVideo.title}
-          </h2>
-          <p className="text-foreground/80 mt-2">
-            {currentVideo.description}
-          </p>
         </>
       ) : (
-        <div className="text-center py-12">
-          <p className="text-xl text-gray-600">
+        <div className="rounded-2xl bg-sand px-6 py-16 text-center">
+          <p className="text-base text-muted-foreground md:text-[1.0625rem]">
             Video not available. Please try another video.
           </p>
         </div>
       )}
+
+      <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+        {youtubeId && (
+          <div className="max-w-3xl">
+            <h2 className="t-h2 text-ink">
+              {currentVideo.title}
+            </h2>
+            <p className="mt-3 leading-relaxed text-foreground/75">
+              {currentVideo.description}
+            </p>
+          </div>
+        )}
+
+        {/* Navigation */}
+        {videos.length > 1 && (
+          <div className="flex shrink-0 items-center gap-3">
+            <button
+              onClick={goToPrevious}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border text-ink transition-colors hover:cursor-pointer hover:border-primary hover:bg-brand-blue-soft"
+              aria-label="Previous video"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <p className="min-w-28 text-center text-sm font-medium text-muted-foreground">
+              Video {currentIndex + 1} of {videos.length}
+            </p>
+            <button
+              onClick={goToNext}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border text-ink transition-colors hover:cursor-pointer hover:border-primary hover:bg-brand-blue-soft"
+              aria-label="Next video"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   )
 }

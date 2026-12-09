@@ -11,7 +11,10 @@ import {
   X,
 } from "lucide-react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import Image from "next/image";
+import { PageHero } from "@/components/site/page-hero";
+import { SectionHeading } from "@/components/site/section-heading";
+import { StatRow } from "@/components/site/stat-row";
+import { CtaBand } from "@/components/site/cta-band";
 import { useToast } from "@/components/ui/use-toast";
 import { Button } from "@/components/ui/button";
 import {
@@ -147,117 +150,98 @@ export default function Reports() {
   }, [reports]);
 
   return (
-    <main className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative h-[400px] flex items-center justify-center">
-        <Image
-          src="/images/image3.jpg"
-          alt="ADTS Rwanda reports and publications"
-          fill
-          className="object-cover brightness-90"
-        />
-        <div className="relative z-10 container mx-auto px-4 text-center text-white">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6 text-[#FCB20B]">
-            Reports & Publications
-          </h1>
-          <p className="text-xl max-w-3xl mx-auto text-pretty">
-            Access our annual reports, program evaluations, and research
-            documentation
-          </p>
-        </div>
-      </section>
+    <div className="min-h-screen">
+      <PageHero
+        title="Reports & Publications"
+        subtitle="Access our annual reports, program evaluations, and research documentation"
+        image="/images/image3.jpg"
+        imageAlt="ADTS Rwanda reports and publications"
+      />
 
       {/* Introduction */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold mb-6">
-              Transparency & Evidence-Based Programming
-            </h2>
-            <p className="text-lg text-foreground/80 mb-8 text-pretty">
-              At ADTS Rwanda, we are committed to transparency, accountability,
-              and evidence-based programming. Our reports document our impact,
-              share lessons learned, and contribute to the broader knowledge
-              base on social transformation and community development.
-            </p>
-            <div className="grid md:grid-cols-3 gap-6">
-              <div className="p-6 rounded-lg border bg-card text-center">
-                <div className="text-3xl font-bold text-primary mb-2">27+</div>
-                <div className="text-sm text-foreground/70">
-                  Years Documented
-                </div>
-              </div>
-              <div className="p-6 rounded-lg border bg-card text-center">
-                <div className="text-3xl font-bold text-primary mb-2">100%</div>
-                <div className="text-sm text-foreground/70">
-                  Transparent Reporting
-                </div>
-              </div>
-              <div className="p-6 rounded-lg border bg-card text-center">
-                <div className="text-3xl font-bold text-primary mb-2">RGB</div>
-                <div className="text-sm text-foreground/70">Compliant</div>
-              </div>
-            </div>
+      <section className="section bg-white">
+        <div className="site-container">
+          <div className="mx-auto max-w-5xl">
+            <SectionHeading
+              title="Transparency & Evidence-Based Programming"
+              intro="At ADTS Rwanda, we are committed to transparency, accountability, and evidence-based programming. Our reports document our impact, share lessons learned, and contribute to the broader knowledge base on social transformation and community development."
+            />
+            <StatRow
+              className="border border-border"
+              items={[
+                { value: "28", label: "Years Documented" },
+                { value: "100%", label: "Transparent Reporting" },
+                { value: "RGB", label: "Compliant" },
+              ]}
+            />
           </div>
         </div>
       </section>
 
       {/* Reports List */}
-      <section className="py-20 bg-accent/30">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold mb-12">Available Reports</h2>
-            {isLoading && reports.length === 0 && (
-              <p className="text-sm text-foreground/60">Loading reports...</p>
-            )}
-            {!isLoading && reports.length === 0 && (
-              <p className="text-sm text-foreground/60">
-                No reports are available at the moment. Please check back later.
-              </p>
-            )}
-            {reports.length > 0 && (
-              <div className="relative mt-8">
-                {reports.length > 2 && (
-                  <>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="absolute left-0 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/90 shadow-md hover:bg-white"
-                      onClick={() => scroll("left")}
-                      disabled={!canScrollLeft}
-                    >
-                      <ChevronLeft className="h-5 w-5" />
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="absolute right-0 top-1/2 z-10 translate-x-1/2 -translate-y-1/2 rounded-full bg-white/90 shadow-md hover:bg-white"
-                      onClick={() => scroll("right")}
-                      disabled={!canScrollRight}
-                    >
-                      <ChevronRight className="h-5 w-5" />
-                    </Button>
-                  </>
-                )}
-
+      <section className="section bg-sand">
+        <div className="site-container">
+          <div className="mx-auto max-w-5xl">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <SectionHeading title="Available Reports" align="left" className="mb-0 md:mb-0" />
+              {reports.length > 2 && (
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    className="h-11 w-11 rounded-full bg-white"
+                    onClick={() => scroll("left")}
+                    disabled={!canScrollLeft}
+                    aria-label="Scroll reports left"
+                  >
+                    <ChevronLeft className="h-5 w-5" />
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    className="h-11 w-11 rounded-full bg-white"
+                    onClick={() => scroll("right")}
+                    disabled={!canScrollRight}
+                    aria-label="Scroll reports right"
+                  >
+                    <ChevronRight className="h-5 w-5" />
+                  </Button>
+                </div>
+              )}
+            </div>
+            <div className="mt-10">
+              {isLoading && reports.length === 0 && (
+                <div className="space-y-4" aria-busy="true">
+                  <div className="h-56 animate-pulse rounded-2xl bg-white" />
+                  <p className="text-sm text-foreground/60">Loading reports...</p>
+                </div>
+              )}
+              {!isLoading && reports.length === 0 && (
+                <div className="rounded-2xl border border-dashed border-border bg-white px-6 py-12 text-center">
+                  <p className="text-foreground/65">
+                    No reports are available at the moment. Please check back later.
+                  </p>
+                </div>
+              )}
+              {reports.length > 0 && (
                 <div
                   ref={scrollContainerRef}
                   onScroll={checkScroll}
-                  className="flex gap-6 overflow-x-auto scroll-smooth pb-4 snap-x snap-mandatory"
+                  className="-mx-1 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-1 pb-4"
                 >
                   {reports.map((report) => (
                     <article
                       key={report.id}
-                      className="w-[85vw] min-w-[85vw] sm:w-[42rem] sm:min-w-[42rem] snap-start bg-background rounded-lg border p-6"
+                      className="surface w-[85vw] min-w-[85vw] snap-start p-7 sm:w-[30rem] sm:min-w-[30rem] md:p-8"
                     >
-                      <div className="flex items-start gap-4">
-                        <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
-                          <FileText className="h-6 w-6 text-primary" />
+                      <div className="flex items-start gap-5">
+                        <div className="flex h-14 w-12 flex-shrink-0 items-center justify-center rounded-md bg-ink text-gold shadow-sm">
+                          <FileText className="h-6 w-6" />
                         </div>
 
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-3 mb-2 flex-wrap">
-                            <span className="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-semibold">
+                        <div className="min-w-0 flex-1">
+                          <div className="mb-3 flex flex-wrap items-center gap-3">
+                            <span className="pill">
                               {report.category}
                             </span>
                             <span className="flex items-center gap-1 text-sm text-foreground/60">
@@ -266,20 +250,20 @@ export default function Reports() {
                             </span>
                           </div>
 
-                          <h3 className="text-xl font-semibold mb-2">
+                          <h3 className="t-h4 mb-2 text-ink">
                             {report.title}
                           </h3>
-                          <p className="text-foreground/70 mb-4">
+                          <p className="mb-4 leading-relaxed text-foreground/70">
                             {report.description}
                           </p>
 
-                          <div className="flex items-center gap-4 text-sm text-foreground/60 mb-4">
+                          <div className="mb-5 flex items-center gap-3 text-sm text-foreground/60">
                             <span>
                               {report.pages
                                 ? `${report.pages} pages`
                                 : "Pages: N/A"}
                             </span>
-                            <span>•</span>
+                            <span aria-hidden>•</span>
                             <span>{report.size || "Size: N/A"}</span>
                           </div>
 
@@ -288,7 +272,7 @@ export default function Reports() {
                               <Button
                                 type="button"
                                 variant="outline"
-                                className="inline-flex items-center gap-2"
+                                className="inline-flex h-11 items-center gap-2 px-5"
                                 onClick={() => setPreviewReport(report)}
                               >
                                 <Eye className="h-4 w-4" />
@@ -300,7 +284,7 @@ export default function Reports() {
                                 href={report.documentUrl}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg font-semibold hover:opacity-90 transition-opacity"
+                                className="btn btn-primary h-11 px-5 py-0"
                               >
                                 <Download className="h-4 w-4" />
                                 Download Report
@@ -312,8 +296,8 @@ export default function Reports() {
                     </article>
                   ))}
                 </div>
-              </div>
-            )}
+              )}
+            </div>
           </div>
         </div>
       </section>
@@ -364,110 +348,78 @@ export default function Reports() {
       </Dialog>
 
       {/* Request Custom Reports */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold mb-6 text-center">
-              Request Custom Reports or Data
-            </h2>
-            <p className="text-lg text-foreground/80 mb-8 text-center text-pretty">
-              Researchers, partners, and stakeholders can request additional
-              data, custom reports, or access to our research documentation. We
-              support evidence-based policy and program development.
-            </p>
-            <div className="text-center">
-              <a
-                href="mailto:rwandaadts@gmail.com?subject=Report Request"
-                className="inline-block px-8 py-3 bg-primary text-primary-foreground rounded-lg font-semibold hover:opacity-90 transition-opacity"
-              >
-                Request Report or Data
-              </a>
-            </div>
+      <section className="section bg-white">
+        <div className="site-container">
+          <div className="mx-auto max-w-3xl text-center">
+            <SectionHeading
+              title="Request Custom Reports or Data"
+              intro="Researchers, partners, and stakeholders can request additional data, custom reports, or access to our research documentation. We support evidence-based policy and program development."
+              className="mb-9"
+            />
+            <a
+              href="mailto:rwandaadts@gmail.com?subject=Report Request"
+              className="btn btn-primary"
+            >
+              Request Report or Data
+            </a>
           </div>
         </div>
       </section>
 
       {/* Research & Documentation */}
-      <section className="py-20 bg-accent/30">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold mb-8">
-              Our Approach to Research & Documentation
-            </h2>
-            <div className="space-y-6">
-              <div className="p-6 rounded-lg border bg-background">
-                <h3 className="text-xl font-semibold mb-2">
-                  Rigorous Monitoring & Evaluation
-                </h3>
-                <p className="text-foreground/70">
-                  We use robust M&E systems to track program outputs, outcomes,
-                  and impact. Our data collection methods include surveys, focus
-                  groups, case studies, and participatory evaluation.
-                </p>
-              </div>
-              <div className="p-6 rounded-lg border bg-background">
-                <h3 className="text-xl font-semibold mb-2">
-                  Participatory Documentation
-                </h3>
-                <p className="text-foreground/70">
-                  We involve beneficiaries and communities in documenting their
-                  own stories and outcomes, ensuring that their voices and
-                  perspectives are central to our reporting.
-                </p>
-              </div>
-              <div className="p-6 rounded-lg border bg-background">
-                <h3 className="text-xl font-semibold mb-2">
-                  Learning & Adaptation
-                </h3>
-                <p className="text-foreground/70">
-                  Our research and documentation inform continuous program
-                  improvement. We use evidence to adapt strategies, refine
-                  methodologies, and scale what works.
-                </p>
-              </div>
-              <div className="p-6 rounded-lg border bg-background">
-                <h3 className="text-xl font-semibold mb-2">
-                  Knowledge Sharing
-                </h3>
-                <p className="text-foreground/70">
-                  We share our findings with partners, policymakers, and the
-                  broader development community to contribute to collective
-                  learning and evidence-based practice.
-                </p>
-              </div>
+      <section className="section bg-sand">
+        <div className="site-container">
+          <div className="mx-auto max-w-5xl">
+            <SectionHeading title="Our Approach to Research & Documentation" align="left" />
+            <div className="grid gap-5 md:grid-cols-2">
+              {[
+                {
+                  t: "Rigorous Monitoring & Evaluation",
+                  d: "We use robust M&E systems to track program outputs, outcomes, and impact. Our data collection methods include surveys, focus groups, case studies, and participatory evaluation.",
+                },
+                {
+                  t: "Participatory Documentation",
+                  d: "We involve beneficiaries and communities in documenting their own stories and outcomes, ensuring that their voices and perspectives are central to our reporting.",
+                },
+                {
+                  t: "Learning & Adaptation",
+                  d: "Our research and documentation inform continuous program improvement. We use evidence to adapt strategies, refine methodologies, and scale what works.",
+                },
+                {
+                  t: "Knowledge Sharing",
+                  d: "We share our findings with partners, policymakers, and the broader development community to contribute to collective learning and evidence-based practice.",
+                },
+              ].map((item) => (
+                <div key={item.t} className="surface border-l-[3px] border-l-gold p-7">
+                  <h3 className="t-h4 mb-2 text-ink">{item.t}</h3>
+                  <p className="leading-relaxed text-foreground/70">{item.d}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Contact */}
-      <section className="py-20 bg-primary text-primary-foreground">
-        <div className="container mx-auto px-4 text-center">
-          <div className="max-w-3xl mx-auto">
-            <h2 className="text-3xl font-bold mb-6">
-              Questions About Our Reports?
-            </h2>
-            <p className="text-lg mb-8 text-pretty">
-              For inquiries about our reports, research methodology, or to
-              request additional documentation, please contact us.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href="tel:+250788308255"
-                className="inline-block px-6 py-3 bg-background text-foreground rounded-lg font-semibold hover:opacity-90 transition-opacity"
-              >
-                +250 788 308 255
-              </a>
-              <a
-                href="mailto:rwandaadts@gmail.com?subject=Report Inquiry"
-                className="inline-block px-6 py-3 bg-background text-foreground rounded-lg font-semibold hover:opacity-90 transition-opacity"
-              >
-                rwandaadts@gmail.com
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
+      <CtaBand
+        title="Questions About Our Reports?"
+        tone="blue"
+        actions={
+          <>
+            <a href="tel:+250788308255" className="btn btn-gold">
+              +250 788 308 255
+            </a>
+            <a
+              href="mailto:rwandaadts@gmail.com?subject=Report Inquiry"
+              className="btn btn-outline-light"
+            >
+              rwandaadts@gmail.com
+            </a>
+          </>
+        }
+      >
+        For inquiries about our reports, research methodology, or to
+        request additional documentation, please contact us.
+      </CtaBand>
+    </div>
   );
 }

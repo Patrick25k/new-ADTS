@@ -1,219 +1,150 @@
-import { Card, CardContent } from "@/components/ui/card"
 import { BookOpen, Heart, TrendingUp, Users, GraduationCap, FileText } from "lucide-react"
+import { PageHero } from "@/components/site/page-hero"
+
+const programs = [
+  {
+    icon: BookOpen,
+    title: "Training for Transformation",
+    stat: "6,732",
+    statLabel: "People Trained",
+    overview:
+      "Our Training for Transformation (TFT) program uses Paulo Freire-inspired participatory adult learning methods to build capacity among community mobilizers, trainers, and local leaders across the Great Lakes region.",
+    activities: [
+      "Self-discovery and leadership development workshops",
+      "Gender equality and human rights training",
+      "Community mobilization and facilitation skills",
+      "Conflict transformation and strategic planning",
+      "Critical thinking and social conscience building",
+    ],
+  },
+  {
+    icon: Heart,
+    title: "Ending Domestic Violence",
+    stat: "76,825",
+    statLabel: "People Reached",
+    overview:
+      "Our EDV program works to prevent gender-based violence and transform family relationships through community mobilization, awareness campaigns, and psychosocial support services.",
+    activities: [
+      "Ending Domestic Violence Working Groups (EDVWGs) at grassroots level",
+      "Family conflict transformation and counseling",
+      "Legal marriage sensitization and human rights education",
+      "GBV prevention awareness campaigns",
+      "Psychosocial support for survivors",
+    ],
+  },
+  {
+    icon: TrendingUp,
+    title: "Socio-Economic Empowerment",
+    stat: "51,259",
+    statLabel: "Members Created",
+    overview:
+      "We empower vulnerable women and communities through entrepreneurship training, cooperative formation, and financial literacy programs that promote savings and income-generating activities.",
+    activities: [
+      "Voluntary Savings and Loan Groups (VSLGs) formation",
+      "Entrepreneurship and business skills training",
+      "Cooperative development and management",
+      "Financial literacy education",
+      "Support for income-generating activities",
+    ],
+  },
+  {
+    icon: Users,
+    title: "Citizen Participation & Governance",
+    stat: "8,720+",
+    statLabel: "People Reached",
+    overview:
+      "This program strengthens democratic participation, good governance, and civic engagement through community dialogues, leadership training, and policy monitoring.",
+    activities: [
+      "Community dialogue and civic participation programs",
+      "Leadership development for local leaders",
+      "Policy monitoring and advocacy",
+      "Unity and reconciliation initiatives",
+      "Human Rights-Based Approaches to Programming (HRBAP)",
+    ],
+  },
+  {
+    icon: GraduationCap,
+    title: "Teen Mothers Education & Support",
+    stat: "600+",
+    statLabel: "Teen Mothers Trained",
+    overview:
+      "Supporting adolescent mothers through vocational training, health education, and self-help groups to prevent child marriage and restore economic independence.",
+    activities: [
+      "Vocational training (tailoring, hairdressing, crafts)",
+      "Sexual and reproductive health education",
+      "Psychosocial support and counseling",
+      "Self-help group formation and peer support",
+      "Child marriage prevention awareness",
+    ],
+  },
+  {
+    icon: FileText,
+    title: "Research & Documentation",
+    overview:
+      "Our research and documentation efforts create evidence for programming and advocacy, ensuring continuous learning and improvement across all our initiatives.",
+    activities: [
+      "Monitoring and evaluation of program outcomes",
+      "Case study development and documentation",
+      "Impact assessment and reporting",
+      "Knowledge management and sharing",
+      "Policy influence and advocacy support",
+    ],
+  },
+]
 
 export default function ProgramsPage() {
   return (
     <div className="flex flex-col">
-      {/* Hero Section */}
-      <section className="relative h-[400px] flex items-center justify-center overflow-hidden">
-        <div
-          className="absolute inset-0 z-0"
-          style={{
-            backgroundImage:
-              "url(/diverse-community-people-rwanda-hope-gathering.jpg?height=400&width=1920&query=community+training+education+Rwanda+empowerment)",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        >
-          <div className="absolute inset-0 bg-gradient-to-r from-foreground/90 to-foreground/70" />
-        </div>
-
-        <div className="container mx-auto px-4 z-10 text-center">
-          <h1 className="text-5xl md:text-6xl font-bold text-[#FCB20B] mb-4">OUR PROGRAMS</h1>
-          <p className="text-xl text-background/90 max-w-2xl mx-auto">
-            Comprehensive initiatives driving social transformation and community empowerment
-          </p>
-        </div>
-      </section>
+      <PageHero
+        title="OUR PROGRAMS"
+        subtitle="Comprehensive initiatives driving social transformation and community empowerment"
+        image="/images/image_14.jpeg"
+        imageAlt="ADTS Rwanda programs"
+      />
 
       {/* Programs Overview */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto space-y-16">
-            {/* Training for Transformation */}
-            <Card className="border-2 hover:shadow-lg transition-shadow">
-              <CardContent className="p-8 md:p-12">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                  <div className="md:col-span-1">
-                    <div className="bg-primary/10 p-4 rounded-full w-fit mb-4">
-                      <BookOpen className="h-8 w-8 text-primary" />
+      <section className="section bg-sand">
+        <div className="site-container">
+          <div className="mx-auto max-w-6xl space-y-8">
+            {programs.map(({ icon: Icon, title, stat, statLabel, overview, activities }) => (
+              <article
+                key={title}
+                className="grid overflow-hidden rounded-2xl border border-border bg-white md:grid-cols-12"
+              >
+                <div className="relative flex flex-col justify-between gap-8 bg-ink p-8 text-white md:col-span-4 md:p-10">
+                  <div aria-hidden className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-gold/10 blur-2xl" />
+                  <div className="relative">
+                    <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-gold/15 text-gold">
+                      <Icon className="h-6 w-6" />
                     </div>
-                    <h2 className="text-3xl font-bold mb-4">Training for Transformation</h2>
-                    <div className="text-4xl font-bold text-primary mb-2">6,732</div>
-                    <p className="text-muted-foreground">People Trained</p>
+                    <h2 className="t-h2">
+                      {title}
+                    </h2>
                   </div>
-                  <div className="md:col-span-2">
-                    <h3 className="text-xl font-bold mb-4">Program Overview</h3>
-                    <p className="text-muted-foreground leading-relaxed mb-4">
-                      Our Training for Transformation (TFT) program uses Paulo Freire-inspired participatory adult
-                      learning methods to build capacity among community mobilizers, trainers, and local leaders across
-                      the Great Lakes region.
-                    </p>
-                    <h4 className="font-bold mb-2">Key Activities:</h4>
-                    <ul className="list-disc list-inside space-y-2 text-muted-foreground">
-                      <li>Self-discovery and leadership development workshops</li>
-                      <li>Gender equality and human rights training</li>
-                      <li>Community mobilization and facilitation skills</li>
-                      <li>Conflict transformation and strategic planning</li>
-                      <li>Critical thinking and social conscience building</li>
-                    </ul>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Ending Domestic Violence */}
-            <Card className="border-2 hover:shadow-lg transition-shadow">
-              <CardContent className="p-8 md:p-12">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                  <div className="md:col-span-1">
-                    <div className="bg-secondary/10 p-4 rounded-full w-fit mb-4">
-                      <Heart className="h-8 w-8 text-secondary" />
+                  {stat && (
+                    <div className="relative border-t border-white/10 pt-6">
+                      <div className="t-stat text-gold">{stat}</div>
+                      <p className="mt-2 text-sm text-white/70">{statLabel}</p>
                     </div>
-                    <h2 className="text-3xl font-bold mb-4">Ending Domestic Violence</h2>
-                    <div className="text-4xl font-bold text-secondary mb-2">76,825</div>
-                    <p className="text-muted-foreground">People Reached</p>
-                  </div>
-                  <div className="md:col-span-2">
-                    <h3 className="text-xl font-bold mb-4">Program Overview</h3>
-                    <p className="text-muted-foreground leading-relaxed mb-4">
-                      Our EDV program works to prevent gender-based violence and transform family relationships through
-                      community mobilization, awareness campaigns, and psychosocial support services.
-                    </p>
-                    <h4 className="font-bold mb-2">Key Activities:</h4>
-                    <ul className="list-disc list-inside space-y-2 text-muted-foreground">
-                      <li>Ending Domestic Violence Working Groups (EDVWGs) at grassroots level</li>
-                      <li>Family conflict transformation and counseling</li>
-                      <li>Legal marriage sensitization and human rights education</li>
-                      <li>GBV prevention awareness campaigns</li>
-                      <li>Psychosocial support for survivors</li>
-                    </ul>
-                  </div>
+                  )}
                 </div>
-              </CardContent>
-            </Card>
-
-            {/* Socio-Economic Empowerment */}
-            <Card className="border-2 hover:shadow-lg transition-shadow">
-              <CardContent className="p-8 md:p-12">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                  <div className="md:col-span-1">
-                    <div className="bg-primary/10 p-4 rounded-full w-fit mb-4">
-                      <TrendingUp className="h-8 w-8 text-primary" />
-                    </div>
-                    <h2 className="text-3xl font-bold mb-4">Socio-Economic Empowerment</h2>
-                    <div className="text-4xl font-bold text-primary mb-2">51,259</div>
-                    <p className="text-muted-foreground">Members Created</p>
-                  </div>
-                  <div className="md:col-span-2">
-                    <h3 className="text-xl font-bold mb-4">Program Overview</h3>
-                    <p className="text-muted-foreground leading-relaxed mb-4">
-                      We empower vulnerable women and communities through entrepreneurship training, cooperative
-                      formation, and financial literacy programs that promote savings and income-generating activities.
-                    </p>
-                    <h4 className="font-bold mb-2">Key Activities:</h4>
-                    <ul className="list-disc list-inside space-y-2 text-muted-foreground">
-                      <li>Voluntary Savings and Loan Groups (VSLGs) formation</li>
-                      <li>Entrepreneurship and business skills training</li>
-                      <li>Cooperative development and management</li>
-                      <li>Financial literacy education</li>
-                      <li>Support for income-generating activities</li>
-                    </ul>
-                  </div>
+                <div className="p-8 md:col-span-8 md:p-10 lg:p-12">
+                  <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-text">
+                    Program Overview
+                  </h3>
+                  <p className="mb-8 text-[1.0625rem] leading-relaxed text-foreground/80">{overview}</p>
+                  <h4 className="mb-4 font-semibold text-ink">Key Activities:</h4>
+                  <ul className="grid gap-3 sm:grid-cols-2">
+                    {activities.map((a) => (
+                      <li key={a} className="flex items-start gap-3 text-[15px] leading-relaxed text-foreground/75">
+                        <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
+                        {a}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              </CardContent>
-            </Card>
-
-            {/* Citizen Participation */}
-            <Card className="border-2 hover:shadow-lg transition-shadow">
-              <CardContent className="p-8 md:p-12">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                  <div className="md:col-span-1">
-                    <div className="bg-secondary/10 p-4 rounded-full w-fit mb-4">
-                      <Users className="h-8 w-8 text-secondary" />
-                    </div>
-                    <h2 className="text-3xl font-bold mb-4">Citizen Participation & Governance</h2>
-                    <div className="text-4xl font-bold text-secondary mb-2">8,720+</div>
-                    <p className="text-muted-foreground">People Reached</p>
-                  </div>
-                  <div className="md:col-span-2">
-                    <h3 className="text-xl font-bold mb-4">Program Overview</h3>
-                    <p className="text-muted-foreground leading-relaxed mb-4">
-                      This program strengthens democratic participation, good governance, and civic engagement through
-                      community dialogues, leadership training, and policy monitoring.
-                    </p>
-                    <h4 className="font-bold mb-2">Key Activities:</h4>
-                    <ul className="list-disc list-inside space-y-2 text-muted-foreground">
-                      <li>Community dialogue and civic participation programs</li>
-                      <li>Leadership development for local leaders</li>
-                      <li>Policy monitoring and advocacy</li>
-                      <li>Unity and reconciliation initiatives</li>
-                      <li>Human Rights-Based Approaches to Programming (HRBAP)</li>
-                    </ul>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Teen Mothers */}
-            <Card className="border-2 hover:shadow-lg transition-shadow">
-              <CardContent className="p-8 md:p-12">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                  <div className="md:col-span-1">
-                    <div className="bg-primary/10 p-4 rounded-full w-fit mb-4">
-                      <GraduationCap className="h-8 w-8 text-primary" />
-                    </div>
-                    <h2 className="text-3xl font-bold mb-4">Teen Mothers Education & Support</h2>
-                    <div className="text-4xl font-bold text-primary mb-2">600+</div>
-                    <p className="text-muted-foreground">Teen Mothers Trained</p>
-                  </div>
-                  <div className="md:col-span-2">
-                    <h3 className="text-xl font-bold mb-4">Program Overview</h3>
-                    <p className="text-muted-foreground leading-relaxed mb-4">
-                      Supporting adolescent mothers through vocational training, health education, and self-help groups
-                      to prevent child marriage and restore economic independence.
-                    </p>
-                    <h4 className="font-bold mb-2">Key Activities:</h4>
-                    <ul className="list-disc list-inside space-y-2 text-muted-foreground">
-                      <li>Vocational training (tailoring, hairdressing, crafts)</li>
-                      <li>Sexual and reproductive health education</li>
-                      <li>Psychosocial support and counseling</li>
-                      <li>Self-help group formation and peer support</li>
-                      <li>Child marriage prevention awareness</li>
-                    </ul>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Research & Documentation */}
-            <Card className="border-2 hover:shadow-lg transition-shadow">
-              <CardContent className="p-8 md:p-12">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                  <div className="md:col-span-1">
-                    <div className="bg-secondary/10 p-4 rounded-full w-fit mb-4">
-                      <FileText className="h-8 w-8 text-secondary" />
-                    </div>
-                    <h2 className="text-3xl font-bold mb-4">Research & Documentation</h2>
-                  </div>
-                  <div className="md:col-span-2">
-                    <h3 className="text-xl font-bold mb-4">Program Overview</h3>
-                    <p className="text-muted-foreground leading-relaxed mb-4">
-                      Our research and documentation efforts create evidence for programming and advocacy, ensuring
-                      continuous learning and improvement across all our initiatives.
-                    </p>
-                    <h4 className="font-bold mb-2">Key Activities:</h4>
-                    <ul className="list-disc list-inside space-y-2 text-muted-foreground">
-                      <li>Monitoring and evaluation of program outcomes</li>
-                      <li>Case study development and documentation</li>
-                      <li>Impact assessment and reporting</li>
-                      <li>Knowledge management and sharing</li>
-                      <li>Policy influence and advocacy support</li>
-                    </ul>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+              </article>
+            ))}
           </div>
         </div>
       </section>
