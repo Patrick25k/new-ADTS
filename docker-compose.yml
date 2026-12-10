@@ -25,6 +25,10 @@ services:
       - NODE_ENV=production
     env_file:
       - .env
+    volumes:
+      # Uploaded report PDFs must live outside the container, otherwise they
+      # are lost every time the container is recreated (e.g. on redeploy).
+      - uploads_data:/app/storage/uploads
     depends_on:
       postgres:
         condition: service_healthy
@@ -32,3 +36,4 @@ services:
 
 volumes:
   pg_data:
+  uploads_data:

@@ -9,6 +9,50 @@ export const runtime = 'nodejs'
 // Configuration
 const UPLOAD_DIR = process.env.UPLOAD_DIR || 'storage/uploads/documents'
 
+/**
+ * The requested PDF does not exist on disk. Browsers (e.g. a visitor who
+ * opened a report link) get a short readable page; other clients keep the
+ * JSON error.
+ */
+function fileNotFound(request: NextRequest) {
+  const accept = request.headers.get("accept") || ""
+  if (!accept.includes("text/html")) {
+    return NextResponse.json({ error: "File not found" }, { status: 404 })
+  }
+
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Document unavailable | ADTS Rwanda</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #faf6ef; color: #0b1c30; font-family: "Times New Roman", Times, serif; padding: 24px; box-sizing: border-box; }
+  main { max-width: 480px; text-align: center; background: #fff; border: 1px solid #e7e1d6; border-radius: 16px; padding: 40px 32px; }
+  span { display: block; width: 48px; height: 3px; margin: 0 auto 20px; background: #f5a90a; }
+  h1 { font-weight: normal; font-size: 26px; margin: 0 0 12px; }
+  p { font-size: 16px; line-height: 1.6; margin: 0 0 28px; color: #3a4a5c; }
+  a { display: inline-block; background: #0f4c8a; color: #fff; text-decoration: none; font-weight: bold; font-size: 15px; padding: 12px 22px; border-radius: 8px; }
+  a:hover { background: #0c3f73; }
+</style>
+</head>
+<body>
+<main>
+  <span aria-hidden="true"></span>
+  <h1>Document unavailable</h1>
+  <p>This document is not available at the moment. Please try again later or contact ADTS Rwanda.</p>
+  <a href="/publications/reports">Back to Reports</a>
+</main>
+</body>
+</html>`
+
+  return new NextResponse(html, {
+    status: 404,
+    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
+  })
+}
+
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ filename: string }> }
@@ -50,7 +94,7 @@ export async function GET(
       ) {
         resolvedFilePath = publicFallbackPath
       } else {
-        return NextResponse.json({ error: 'File not found' }, { status: 404 })
+        return fileNotFound(request)
       }
     }
 
