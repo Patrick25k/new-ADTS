@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 interface CtaBandProps {
@@ -6,6 +7,8 @@ interface CtaBandProps {
   children?: ReactNode;
   actions?: ReactNode;
   tone?: "ink" | "blue";
+  /** Background photograph shown beneath a dark overlay; pass null for none */
+  image?: string | null;
   className?: string;
 }
 
@@ -17,6 +20,7 @@ export function CtaBand({
   children,
   actions,
   tone = "ink",
+  image = "/images/community/community-03.jpeg",
   className,
 }: CtaBandProps) {
   return (
@@ -27,6 +31,25 @@ export function CtaBand({
         className,
       )}
     >
+      {image && (
+        <>
+          <Image
+            src={image}
+            alt=""
+            aria-hidden
+            fill
+            sizes="100vw"
+            className="-z-20 object-cover"
+          />
+          <div
+            aria-hidden
+            className={cn(
+              "absolute inset-0 -z-10",
+              tone === "ink" ? "bg-ink/80" : "bg-primary/85",
+            )}
+          />
+        </>
+      )}
       <div
         aria-hidden
         className="pointer-events-none absolute -right-32 -top-32 -z-10 h-[420px] w-[420px] rounded-full bg-gold/15 blur-3xl"

@@ -6,9 +6,15 @@ import Image from "next/image"
 import { ArrowRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 
-/** Background video supplied by ADTS Rwanda */
+/**
+ * Primary background video: a self-hosted MP4 (muted, looping). Native
+ * <video> autoplay is far more reliable across phones than a YouTube embed.
+ * If this file is missing or cannot play, the YouTube video below is used.
+ */
+const HERO_VIDEO_FILE = "/videos/hero-background.mp4"
+/** Fallback background video supplied by ADTS Rwanda */
 const HERO_VIDEO_ID = "rwVO60Mck7s"
-/** The background video must always begin at exactly 2:00 */
+/** The YouTube video must always begin at exactly 2:00 */
 const HERO_VIDEO_START = 120
 /** How long the video is shown before the photographs return */
 const VIDEO_PHASE_MS = 20000
@@ -35,6 +41,12 @@ const heroImages = [
     alt: "Community development",
   },
 ]
+
+/** Minimal control surface shared by both video sources */
+type BackgroundPlayer = {
+  play(): void
+  pause(): void
+}
 
 /* ------------------------------------------------------------------ */
 /* YouTube IFrame Player API loader (loaded once, on demand)           */
@@ -77,21 +89,24 @@ function loadYouTubeApi(): Promise<any> {
 export function HeroSlider() {
   const [currentSlide, setCurrentSlide] = useState(0)
   const [videoEnabled, setVideoEnabled] = useState(false)
-  /** The player is playing from 2:00 and can be shown */
+  /** Which video is being used: the self-hosted file, or YouTube as fallback */
+  const [source, setSource] = useState<"file" | "youtube" | "none">("file")
+  /** The video is playing and can be shown */
   const [videoReady, setVideoReady] = useState(false)
   /** Which background is currently on screen */
   const [phase, setPhase] = useState<"images" | "video">("images")
 
   const sectionRef = useRef<HTMLElement>(null)
   const hostRef = useRef<HTMLDivElement>(null)
-  const playerRef = useRef<YTPlayer | null>(null)
+  const fileVideoRef = useRef<HTMLVideoElement>(null)
+  const playerRef = useRef<BackgroundPlayer | null>(null)
   const phaseRef = useRef(phase)
   const inViewRef = useRef(true)
   phaseRef.current = phase
 
-  // Load the background video on the client once the page is idle, so the
-  // third-party player never competes with the first paint. Visitors who
-  // prefer reduced motion or save data keep the photographs only.
+  // Load the background video on the client once the page is idle, so it
+  // never competes with the first paint. Visitors who prefer reduced
+  // motion or save data keep the photographs only.
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     const saveData = Boolean((navigator as any).connection?.saveData)
@@ -106,11 +121,62 @@ export function HeroSlider() {
     return () => window.clearTimeout(t)
   }, [])
 
-  // Create the player through the YouTube IFrame API so the start
-  // position is enforced programmatically (a URL timestamp alone is not
-  // honoured reliably, and native looping restarts from 0:00).
+  const markReady = () => {
+    setVideoReady(true)
+    setPhase("video")
+  }
+
+  // Self-hosted video: wire up play/pause and fall back to YouTube if the
+  // file is missing or cannot be decoded.
   useEffect(() => {
-    if (!videoEnabled || !hostRef.current) return
+    if (!videoEnabled || source !== "file") return
+    const video = fileVideoRef.current
+    if (!video) return
+
+    let ready = false
+    const onPlaying = () => {
+      if (ready) return
+      ready = true
+      window.setTimeout(markReady, 350)
+    }
+    const onError = () => {
+      if (ready) return
+      playerRef.current = null
+      setSource("youtube")
+    }
+
+    playerRef.current = {
+      play: () => {
+        video.play().catch(() => {})
+      },
+      pause: () => video.pause(),
+    }
+
+    // <source> errors fire on the source element and do not bubble, so they
+    // are caught with a capturing listener on the <video> itself.
+    video.addEventListener("playing", onPlaying)
+    video.addEventListener("error", onError, true)
+    if (video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+      onError() // the file already failed before this effect ran
+      return
+    }
+    video.muted = true
+    video.play().catch(() => {
+      // Autoplay refused (e.g. power-saving mode): keep the photographs.
+    })
+
+    return () => {
+      video.removeEventListener("playing", onPlaying)
+      video.removeEventListener("error", onError, true)
+      playerRef.current = null
+    }
+  }, [videoEnabled, source])
+
+  // YouTube fallback, created through the IFrame API so the start position
+  // is enforced programmatically (a URL timestamp alone is not honoured
+  // reliably, and native looping restarts from 0:00).
+  useEffect(() => {
+    if (!videoEnabled || source !== "youtube" || !hostRef.current) return
 
     let cancelled = false
     let ready = false
@@ -126,7 +192,7 @@ export function HeroSlider() {
       playerRef.current = null
       setVideoReady(false)
       setPhase("images")
-      setVideoEnabled(false) // photographs only
+      setSource("none") // photographs only
     }
 
     loadYouTubeApi()
@@ -175,11 +241,7 @@ export function HeroSlider() {
                   return
                 }
                 ready = true
-                window.setTimeout(() => {
-                  if (cancelled) return
-                  setVideoReady(true)
-                  setPhase("video")
-                }, 350)
+                window.setTimeout(() => !cancelled && markReady(), 350)
               }
 
               // Loop back to 2:00, never to the beginning of the video.
@@ -192,7 +254,10 @@ export function HeroSlider() {
           },
         }) as YTPlayer
 
-        playerRef.current = player
+        playerRef.current = {
+          play: () => player?.playVideo(),
+          pause: () => player?.pauseVideo(),
+        }
         if (process.env.NODE_ENV !== "production") {
           ;(window as any).__adtsHeroPlayer = player
         }
@@ -208,7 +273,7 @@ export function HeroSlider() {
       }
       playerRef.current = null
     }
-  }, [videoEnabled])
+  }, [videoEnabled, source])
 
   // Alternate the backgrounds: the video plays for VIDEO_PHASE_MS, then each
   // photograph is shown once, then the video returns. Until the video is
@@ -240,10 +305,10 @@ export function HeroSlider() {
     const player = playerRef.current
     if (!player || !videoReady) return
     if (phase === "video") {
-      if (inViewRef.current) player.playVideo()
+      if (inViewRef.current) player.play()
       return
     }
-    const t = window.setTimeout(() => playerRef.current?.pauseVideo(), FADE_MS + 100)
+    const t = window.setTimeout(() => playerRef.current?.pause(), FADE_MS + 100)
     return () => window.clearTimeout(t)
   }, [phase, videoReady])
 
@@ -255,8 +320,8 @@ export function HeroSlider() {
         inViewRef.current = entry.isIntersecting
         const player = playerRef.current
         if (!player) return
-        if (entry.isIntersecting && phaseRef.current === "video") player.playVideo()
-        else if (!entry.isIntersecting) player.pauseVideo()
+        if (entry.isIntersecting && phaseRef.current === "video") player.play()
+        else if (!entry.isIntersecting) player.pause()
       },
       { threshold: 0.05 },
     )
@@ -292,8 +357,28 @@ export function HeroSlider() {
         </div>
       ))}
 
-      {/* Background video (YouTube IFrame API), cross-fades over the photographs */}
-      {videoEnabled && (
+      {/* Background video, cross-fades over the photographs */}
+      {videoEnabled && source === "file" && (
+        <video
+          ref={fileVideoRef}
+          aria-hidden
+          tabIndex={-1}
+          muted
+          loop
+          playsInline
+          autoPlay
+          preload="auto"
+          disablePictureInPicture
+          className={cn(
+            "pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover transition-opacity duration-[1500ms] ease-in-out",
+            showVideo ? "opacity-100" : "opacity-0",
+          )}
+        >
+          <source src={HERO_VIDEO_FILE} type="video/mp4" />
+        </video>
+      )}
+
+      {videoEnabled && source === "youtube" && (
         <div
           aria-hidden
           className={cn(
@@ -316,15 +401,18 @@ export function HeroSlider() {
         </div>
       )}
 
-      {/* Legibility overlays */}
+      {/* Legibility overlays (slightly lighter while the video is showing,
+          so the footage stays clearly visible) */}
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/55 to-ink/25"
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/80 via-ink/35 to-transparent"
-      />
+        className={cn(
+          "absolute inset-0 -z-10 transition-opacity duration-[1500ms] ease-in-out",
+          showVideo ? "opacity-60" : "opacity-100",
+        )}
+      >
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/25" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/35 to-transparent" />
+      </div>
 
       {/* Content */}
       <div className="site-container relative pb-16 pt-24 md:pb-24">

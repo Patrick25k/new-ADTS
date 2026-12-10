@@ -3,6 +3,7 @@ import { Shield, Heart, Users, BookOpen, Home, Utensils, Quote } from "lucide-re
 import { PageHero } from "@/components/site/page-hero";
 import { SectionHeading } from "@/components/site/section-heading";
 import { PhotoStrip } from "@/components/site/photo-strip";
+import Image from "next/image";
 import { CtaBand } from "@/components/site/cta-band";
 
 export default function ProtectAChild() {
@@ -172,7 +173,16 @@ export default function ProtectAChild() {
       </section>
 
       {/* Impact Stories */}
-      <section className="section bg-ink text-white">
+      <section className="section relative isolate overflow-hidden bg-ink text-white">
+        <Image
+          src="/images/community/community-22.jpeg"
+          alt=""
+          aria-hidden
+          fill
+          sizes="100vw"
+          className="-z-20 object-cover"
+        />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-ink/85" />
         <div className="site-container">
           <div className="mx-auto max-w-6xl">
             <SectionHeading title="Stories of Protection" tone="dark" />

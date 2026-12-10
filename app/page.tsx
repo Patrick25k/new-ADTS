@@ -125,6 +125,15 @@ export default function HomePage() {
 
       {/* Impact Statistics */}
       <section className="relative isolate overflow-hidden bg-ink text-white">
+        <Image
+          src="/images/community/community-16.jpeg"
+          alt=""
+          aria-hidden
+          fill
+          sizes="100vw"
+          className="-z-20 object-cover"
+        />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-ink/80" />
         <div
           aria-hidden
           className="pointer-events-none absolute -left-40 top-0 -z-10 h-[480px] w-[480px] rounded-full bg-primary/40 blur-3xl"
