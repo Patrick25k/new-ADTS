@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Shield, Heart, Users, BookOpen, Home, Utensils, Quote } from "lucide-react";
 import { PageHero } from "@/components/site/page-hero";
 import { SectionHeading } from "@/components/site/section-heading";
+import { PhotoStrip } from "@/components/site/photo-strip";
 import { CtaBand } from "@/components/site/cta-band";
 
 export default function ProtectAChild() {
@@ -113,6 +114,14 @@ export default function ProtectAChild() {
               communities to create protective environments.
             </p>
           </div>
+          <PhotoStrip
+            className="mx-auto mt-12 max-w-5xl"
+            photos={[
+              { src: "/images/community/community-01.jpeg", alt: "Two young pupils in school uniform on a village path" },
+              { src: "/images/community/community-05.jpeg", alt: "A community worker visiting a mother and her children at home" },
+              { src: "/images/community/community-06.jpeg", alt: "Young children washing their hands" },
+            ]}
+          />
         </div>
       </section>
 

@@ -2,6 +2,7 @@ import { Heart, Users, BookOpen } from "lucide-react";
 import { PageHero } from "@/components/site/page-hero";
 import { SectionHeading } from "@/components/site/section-heading";
 import { CtaBand } from "@/components/site/cta-band";
+import { PhotoStrip } from "@/components/site/photo-strip";
 
 const focusAreas = [
   {
@@ -130,6 +131,14 @@ export default function AboutADTS() {
                 </div>
               ))}
             </div>
+            <PhotoStrip
+              className="mt-8"
+              photos={[
+                { src: "/images/community/community-15.jpeg", alt: "Teachers with young children in an early childhood classroom" },
+                { src: "/images/community/community-10.jpeg", alt: "A woman in her cosmetics shop" },
+                { src: "/images/community/community-04.jpeg", alt: "Young pupils in uniform lined up outside their school" },
+              ]}
+            />
           </div>
         </div>
       </section>

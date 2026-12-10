@@ -2,6 +2,7 @@ import { MapPin, Users, Globe } from "lucide-react";
 import { PageHero } from "@/components/site/page-hero";
 import { StatRow } from "@/components/site/stat-row";
 import { SectionHeading } from "@/components/site/section-heading";
+import { PhotoStrip } from "@/components/site/photo-strip";
 
 function IconHeading({
   icon: Icon,
@@ -48,6 +49,15 @@ export default function WhereWeWork() {
               areas with high rates of poverty, gender-based violence, and
               limited access to services.
             </IconHeading>
+
+            <PhotoStrip
+              className="mb-6"
+              photos={[
+                { src: "/images/community/community-20.jpeg", alt: "A woman tending her pig outside a rural home" },
+                { src: "/images/community/community-12.jpeg", alt: "Traders at a market stall" },
+                { src: "/images/community/community-18.jpeg", alt: "A woman beside her pig pen", position: "center 40%" },
+              ]}
+            />
 
             <div className="grid gap-6 md:grid-cols-2">
               <div className="surface p-7">
@@ -148,6 +158,15 @@ export default function WhereWeWork() {
                 </div>
               ))}
             </div>
+
+            <PhotoStrip
+              className="mt-8"
+              photos={[
+                { src: "/images/community/community-11.jpeg", alt: "A smiling woman at her second-hand clothes stall" },
+                { src: "/images/community/community-21.jpeg", alt: "A hairdresser at work in a salon" },
+                { src: "/images/community/community-02.jpeg", alt: "Young children laughing as they wash their hands" },
+              ]}
+            />
           </div>
         </div>
       </section>

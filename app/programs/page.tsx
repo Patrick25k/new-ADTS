@@ -1,7 +1,16 @@
 import { BookOpen, Heart, TrendingUp, Users, GraduationCap, FileText } from "lucide-react"
 import { PageHero } from "@/components/site/page-hero"
+import { PhotoStrip, type StripPhoto } from "@/components/site/photo-strip"
 
-const programs = [
+const programs: {
+  icon: typeof BookOpen
+  title: string
+  stat?: string
+  statLabel?: string
+  overview: string
+  activities: string[]
+  photos?: StripPhoto[]
+}[] = [
   {
     icon: BookOpen,
     title: "Training for Transformation",
@@ -46,6 +55,11 @@ const programs = [
       "Financial literacy education",
       "Support for income-generating activities",
     ],
+    photos: [
+      { src: "/images/community/community-08.jpeg", alt: "A woman at her sewing machine in front of African print fabrics" },
+      { src: "/images/community/community-13.jpeg", alt: "A woman at her stall selling handbags" },
+      { src: "/images/community/community-14.jpeg", alt: "A woman tending her goats" },
+    ],
   },
   {
     icon: Users,
@@ -75,6 +89,11 @@ const programs = [
       "Psychosocial support and counseling",
       "Self-help group formation and peer support",
       "Child marriage prevention awareness",
+    ],
+    photos: [
+      { src: "/images/community/community-09.jpeg", alt: "A young woman sewing with a treadle machine in a tailoring workshop" },
+      { src: "/images/community/community-19.jpeg", alt: "A hairdresser styling a client's hair in a salon", position: "center 35%" },
+      { src: "/images/community/community-17.jpeg", alt: "A woman weaving baskets" },
     ],
   },
   {
@@ -106,7 +125,7 @@ export default function ProgramsPage() {
       <section className="section bg-sand">
         <div className="site-container">
           <div className="mx-auto max-w-6xl space-y-8">
-            {programs.map(({ icon: Icon, title, stat, statLabel, overview, activities }) => (
+            {programs.map(({ icon: Icon, title, stat, statLabel, overview, activities, photos }) => (
               <article
                 key={title}
                 className="grid overflow-hidden rounded-2xl border border-border bg-white md:grid-cols-12"
@@ -142,6 +161,7 @@ export default function ProgramsPage() {
                       </li>
                     ))}
                   </ul>
+                  {photos && <PhotoStrip photos={photos} className="mt-8" />}
                 </div>
               </article>
             ))}
